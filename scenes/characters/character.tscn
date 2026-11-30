@@ -20,13 +20,13 @@ sky = SubResource("Sky_yf5fn")
 script = ExtResource("1_kif0w")
 
 [node name="3DGodotRobot" parent="." unique_id=916233007 instance=ExtResource("2_kif0w")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.875, 0)
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=16924995]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.875, 0)
 shape = SubResource("CapsuleShape3D_57qmd")
 debug_color = Color(0, 0.6, 0.69803923, 1)
 
 [node name="Camera3D" type="Camera3D" parent="." unique_id=358738618]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2, -2)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1, -2)
 environment = SubResource("Environment_g4v7s")
 current = true

@@ -1,29 +1,35 @@
 extends CharacterBody3D
-
-@onready var camera := $Camera3D
-@onready var collisionBox := $CollisionShape3D
+#TODO: Make it a class Character so that PC and NPC can share behaviours
+@onready var camera:Camera3D = $Camera3D
+@onready var collisionBox:CollisionShape3D = $CollisionShape3D
 @onready var animation:AnimationPlayer = $"3DGodotRobot/AnimationPlayer"
 
 const SPEED = 10
 const CAMERA_SPEED = 2
 const JUMP_VELOCITY = 5
 
-signal characterGlobalPos(pos:Vector2)
+signal characterGlobalPos(pos:Vector3i)
+var pos:Vector3i
+var levelMap:GridMap
+
+func setLevelMap(map:GridMap)->void:
+	if not map == null: levelMap = map
 
 func _process(_delta: float) -> void:
 	_animation_process()
 	# Camera adustment
 	camera.look_at(collisionBox.global_position)
-	
 	# Exit button cuz my F4 is failing
 	if Input.is_action_just_pressed("ui_cancel"): get_tree().quit()
-	
 	# Attack
 	if Input.is_action_just_pressed("attack") and is_on_floor():
 		#TODO
 		animation.play("Attack1")
-	
 	# To be used on enemy tracking
+	if levelMap != null:
+		if pos != levelMap.local_to_map(position):
+			pos = levelMap.local_to_map(position)
+			print(pos)
 	characterGlobalPos.emit(global_position)
 
 func _animation_process()->void:
