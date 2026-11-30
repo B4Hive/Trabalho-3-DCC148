@@ -3,7 +3,7 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://obafgppj7aq1"
-path.s3tc="res://.godot/imported/GodotRedPalette.png-05244640f8b39ec3e9e92788e3847cdb.s3tc.ctex"
+path.s3tc="res://.godot/imported/GodotRedPalette.png-3c64d2e62db4330dbe1a51b479cfae67.s3tc.ctex"
 metadata={
 "imported_formats": ["s3tc_bptc"],
 "vram_texture": true
@@ -11,8 +11,8 @@ metadata={
 
 [deps]
 
-source_file="res://GodotRedPalette.png"
-dest_files=["res://.godot/imported/GodotRedPalette.png-05244640f8b39ec3e9e92788e3847cdb.s3tc.ctex"]
+source_file="res://assets/GodotRedPalette.png"
+dest_files=["res://.godot/imported/GodotRedPalette.png-3c64d2e62db4330dbe1a51b479cfae67.s3tc.ctex"]
 
 [params]
 
