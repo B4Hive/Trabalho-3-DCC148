@@ -3,14 +3,6 @@
 [ext_resource type="Texture2D" uid="uid://bnk28wx3ydxho" path="res://icon.svg" id="1_adas1"]
 [ext_resource type="Script" uid="uid://dtatbwkp6lhwq" path="res://scripts/characters/npc.gd" id="1_gqrko"]
 
-[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_57qmd"]
-albedo_texture = ExtResource("1_adas1")
-
-[sub_resource type="CapsuleMesh" id="CapsuleMesh_yf5fn"]
-material = SubResource("StandardMaterial3D_57qmd")
-radius = 0.4
-height = 1.5
-
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_yf5fn"]
 albedo_texture = ExtResource("1_adas1")
 
@@ -19,20 +11,36 @@ material = SubResource("StandardMaterial3D_yf5fn")
 radius = 0.3
 height = 0.6
 
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_57qmd"]
+albedo_color = Color(0.21176471, 0.23921569, 0.32156864, 1)
+
+[sub_resource type="CapsuleMesh" id="CapsuleMesh_yf5fn"]
+material = SubResource("StandardMaterial3D_57qmd")
+radius = 0.3
+height = 1.0
+
 [sub_resource type="CapsuleShape3D" id="CapsuleShape3D_aatm3"]
 radius = 0.4
 
-[node name="NPC" type="CharacterBody3D" unique_id=412615985]
+[node name="NPC" type="CharacterBody3D" unique_id=412615985 groups=["NonPlayableCharacter"]]
 script = ExtResource("1_gqrko")
 
-[node name="Body" type="MeshInstance3D" parent="." unique_id=497713272]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.25, 0)
+[node name="Body" type="Node3D" parent="." unique_id=1795728099]
+
+[node name="Head" type="MeshInstance3D" parent="Body" unique_id=637615548]
+transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, 0, 0.7, 0)
+mesh = SubResource("SphereMesh_g4v7s")
+
+[node name="Torso" type="MeshInstance3D" parent="Body" unique_id=497713272]
 mesh = SubResource("CapsuleMesh_yf5fn")
 
-[node name="Head" type="MeshInstance3D" parent="." unique_id=637615548]
-transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, 0, 0.75, 0)
-mesh = SubResource("SphereMesh_g4v7s")
+[node name="AnimationPlayer" type="AnimationPlayer" parent="Body" unique_id=400794604]
+root_node = NodePath("../..")
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=274985077]
 shape = SubResource("CapsuleShape3D_aatm3")
 debug_color = Color(0, 0.6, 0.69803923, 1)
+
+[node name="HitBox" type="Area3D" parent="." unique_id=730344265]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="HitBox" unique_id=1913497005]

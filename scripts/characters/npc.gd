@@ -1,12 +1,7 @@
-extends CharacterBody3D
+extends CharacterBase
 
 const SPEED = 7.0
 const JUMP_VELOCITY = 5
-
-var levelMap:GridMap
-
-func setLevelMap(map:GridMap)->void:
-	if not map == null: levelMap = map
 
 func _physics_process(delta: float) -> void:
 	# Add the gravity.

@@ -1,0 +1,48 @@
+[gd_scene format=3 uid="uid://cwyh4kn6a6njh"]
+
+[ext_resource type="Script" uid="uid://c20yl87n0umjf" path="res://scripts/characters/pc.gd" id="1_eig8x"]
+[ext_resource type="PackedScene" uid="uid://bsbf3oxgrna3r" path="res://scenes/characters/3DGodotRobot.glb" id="2_kif0w"]
+
+[sub_resource type="CapsuleShape3D" id="CapsuleShape3D_57qmd"]
+radius = 0.4
+height = 1.75
+
+[sub_resource type="CylinderShape3D" id="CylinderShape3D_g4v7s"]
+height = 0.25
+radius = 0.85
+
+[sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_d0u6y"]
+sky_top_color = Color(0, 0.2509804, 0.7529412, 1)
+sky_horizon_color = Color(0.5019608, 0.5019608, 0.5019608, 1)
+
+[sub_resource type="Sky" id="Sky_yf5fn"]
+sky_material = SubResource("ProceduralSkyMaterial_d0u6y")
+
+[sub_resource type="Environment" id="Environment_g4v7s"]
+background_mode = 2
+sky = SubResource("Sky_yf5fn")
+
+[node name="PlayableCharacter" type="CharacterBody3D" unique_id=187795337 groups=["PlayableCharacter"]]
+script = ExtResource("1_eig8x")
+
+[node name="Body" parent="." unique_id=916233007 instance=ExtResource("2_kif0w")]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=16924995]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.875, 0)
+shape = SubResource("CapsuleShape3D_57qmd")
+debug_color = Color(0, 0.6, 0.69803923, 1)
+
+[node name="HitBox" type="Area3D" parent="." unique_id=595256283]
+transform = Transform3D(1, 0, 0, 0, 0.95371693, -0.3007058, 0, 0.3007058, 0.95371693, 0, 0.815, 0.15)
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="HitBox" unique_id=772415645]
+shape = SubResource("CylinderShape3D_g4v7s")
+disabled = true
+debug_color = Color(0, 0.6, 0.69803923, 1)
+
+[node name="Camera3D" type="Camera3D" parent="." unique_id=358738618]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2, -2)
+environment = SubResource("Environment_g4v7s")
+current = true
+
+[connection signal="body_entered" from="HitBox" to="." method="_on_hit_box_body_entered"]

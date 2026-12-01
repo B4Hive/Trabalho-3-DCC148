@@ -12,9 +12,9 @@ func _ready() -> void:
 	placeCharacter(NPCScene, randomCell())
 
 func placeCharacter(character:PackedScene, pos:Vector3i)->bool:
-	if get_cell_item(pos+Vector3i.DOWN) == INVALID_CELL_ITEM:
+	if get_cell_item(pos+Vector3i.DOWN) == INVALID_CELL_ITEM or character == null:
 		return false
-	var c = character.instantiate()
+	var c:CharacterBase = character.instantiate()
 	add_child(c)
 	c.position = map_to_local(pos)
 	c.setLevelMap(self)
@@ -51,3 +51,7 @@ func fillNeighbours(x:int,z:int)->bool:
 			if randi_range(0, 100) < 25:
 				set_cell_item(Vector3i(i,0,j), floorID, 0)
 	return true
+
+func _on_limit_body_entered(body: Node3D) -> void:
+	print(body)
+	body.global_position = randomCell()
