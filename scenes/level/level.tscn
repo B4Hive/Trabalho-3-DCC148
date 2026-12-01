@@ -84,7 +84,7 @@ item/3/navigation_layers = 1
 metadata/_editor_source_scene = "res://tests/mesh_library.tscn"
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_g4v7s"]
-size = Vector3(9999, 1, 9999)
+size = Vector3(9999, 0.01, 9999)
 
 [sub_resource type="Gradient" id="Gradient_h3e3j"]
 offsets = PackedFloat32Array(0, 0.5)

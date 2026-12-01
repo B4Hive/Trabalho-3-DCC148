@@ -6,21 +6,23 @@ const SPEED = 10
 const CAMERA_SPEED = 2
 const JUMP_VELOCITY = 5
 
-func _process(_delta: float) -> void:
-	_animation_process()
+func _ready() -> void:
+	hp = 10
+	targetGroup = "NonPlayableCharacter"
+	$HitBox.body_entered.connect(_on_hit_box_body_entered)
+
+func subProcess()->void:
 	# Camera adustment
 	camera.look_at(collisionBox.global_position)
 	# Exit button cuz my F4 is failing
 	if Input.is_action_just_pressed("ui_cancel"): get_tree().quit()
 	# Attack
-	if Input.is_action_just_pressed("attack") and is_on_floor():
+	if Input.is_action_just_pressed("attack") and is_on_floor() and not attacking:
 		attacking = true
 		hitBox.disabled = false
 		await get_tree().create_timer(1.2).timeout
 		attacking = false
 		hitBox.disabled = true
-	# To be used on enemy tracking
-	updatePos()
 
 func _physics_process(delta: float) -> void:
 	if not is_on_floor():
@@ -45,7 +47,5 @@ func _physics_process(delta: float) -> void:
 		rotate_y(dirX * CAMERA_SPEED * delta)
 	move_and_slide()
 
-func _on_hit_box_body_entered(body: Node3D) -> void:
-	if body.get_groups().has("NonPlayableCharacter") and body is CharacterBase:
-		print("HIT")
-		print(body)
+func _on_death() -> void:
+	get_tree().quit() #TODO replace with defeat screen

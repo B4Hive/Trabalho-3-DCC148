@@ -7,7 +7,7 @@ var mapSize:int = 50
 
 func _ready() -> void:
 	fillFloor()
-	# fillLayer
+	#TODO fillLayer
 	placeCharacter(PCScene, Vector3i.UP)
 	placeCharacter(NPCScene, randomCell())
 
@@ -41,7 +41,6 @@ func fillFloor()->void:
 		for f in floors:
 			if limit:
 				limit = fillNeighbours(f.x, f.z)
-	# Walls and the rest will be on fillLayer
 
 func fillNeighbours(x:int,z:int)->bool:
 	var floorID := mesh_library.find_item_by_name("Floor")
@@ -53,5 +52,5 @@ func fillNeighbours(x:int,z:int)->bool:
 	return true
 
 func _on_limit_body_entered(body: Node3D) -> void:
-	print(body)
+	if body is CharacterBase: body.takeDamage()
 	body.global_position = randomCell()
