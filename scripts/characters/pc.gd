@@ -1,17 +1,20 @@
 extends CharacterBase
 
 @onready var camera:Camera3D = $Camera3D
+@onready var hud := $HUD
 
 const SPEED = 10
 const CAMERA_SPEED = 2
 const JUMP_VELOCITY = 5
 
 func _ready() -> void:
-	hp = 10
+	maxHP = 10
+	hp = maxHP
 	targetGroup = "NonPlayableCharacter"
 	$HitBox.body_entered.connect(_on_hit_box_body_entered)
 
 func subProcess()->void:
+	hud.updateHP(hp, maxHP)
 	# Camera adustment
 	camera.look_at(collisionBox.global_position)
 	# Attack

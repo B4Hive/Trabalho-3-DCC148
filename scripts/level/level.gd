@@ -57,8 +57,9 @@ func fillNeighbours(x:int,z:int)->bool:
 	return true
 
 func _on_limit_body_entered(body: Node3D) -> void:
-	if body is CharacterBase: body.takeDamage()
-	body.global_position = randomCell()
+	if body is CharacterBase:
+		body.global_position = randomCell()
+		body.takeDamage()
 
 func _on_confirmation_dialog_confirmed() -> void:
 	get_tree().change_scene_to_packed(TitleScene)

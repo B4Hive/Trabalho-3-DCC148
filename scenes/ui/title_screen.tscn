@@ -61,8 +61,13 @@ theme_override_font_sizes/font_size = 64
 text = "Start"
 
 [node name="ExitConfirmationDialog" type="ConfirmationDialog" parent="." unique_id=489311613]
+oversampling_override = 1.0
 title = "Exit"
 initial_position = 2
+size = Vector2i(291, 100)
+theme = ExtResource("1_eb34j")
+ok_button_text = " OK "
+cancel_button_text = " Cancel "
 
 [node name="ExitButton" type="Button" parent="." unique_id=1519816310]
 layout_mode = 1

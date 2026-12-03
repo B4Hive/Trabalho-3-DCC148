@@ -8,6 +8,7 @@ extends CharacterBody3D
 var levelMap:GridMap
 var pos:Vector3i
 
+var maxHP:int = 1
 var hp:int = 1
 
 var attacking:bool = false
@@ -27,6 +28,7 @@ func setLevelMap(map:GridMap)->void:
 	if not map == null: levelMap = map
 
 func animationProcess()->void:
+	if animation.is_playing() and animation.assigned_animation == "Hurt": return
 	if attacking:
 		animation.play("Attack1")
 	elif not is_on_floor():

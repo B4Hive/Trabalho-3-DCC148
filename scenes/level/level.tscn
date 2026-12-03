@@ -137,6 +137,8 @@ title = "Exit"
 initial_position = 2
 size = Vector2i(201, 108)
 theme = ExtResource("2_nbgty")
+ok_button_text = " OK "
+cancel_button_text = " Cancel "
 
 [connection signal="body_entered" from="Limit" to="." method="_on_limit_body_entered"]
 [connection signal="confirmed" from="ConfirmationDialog" to="." method="_on_confirmation_dialog_confirmed"]

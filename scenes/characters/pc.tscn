@@ -2,6 +2,7 @@
 
 [ext_resource type="Script" uid="uid://c20yl87n0umjf" path="res://scripts/characters/pc.gd" id="1_eig8x"]
 [ext_resource type="PackedScene" uid="uid://71fn0hvhhgaq" path="res://scenes/characters/3DGodotRobot.glb" id="2_kif0w"]
+[ext_resource type="PackedScene" uid="uid://1w81cw8b4x0o" path="res://scenes/ui/hud.tscn" id="3_tr2p6"]
 
 [sub_resource type="CapsuleShape3D" id="CapsuleShape3D_57qmd"]
 radius = 0.4
@@ -44,5 +45,7 @@ debug_color = Color(0, 0.6, 0.69803923, 1)
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2, -2)
 environment = SubResource("Environment_g4v7s")
 current = true
+
+[node name="HUD" parent="." unique_id=371835795 instance=ExtResource("3_tr2p6")]
 
 [connection signal="death" from="." to="." method="_on_death"]
