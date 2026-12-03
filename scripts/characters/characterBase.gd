@@ -21,7 +21,7 @@ func _process(_delta: float) -> void:
 	subProcess()
 	updatePos()
 
-func subProcess()->void:pass
+func subProcess()->void: pass #Implemented on SubClasses
 
 func setLevelMap(map:GridMap)->void:
 	if not map == null: levelMap = map

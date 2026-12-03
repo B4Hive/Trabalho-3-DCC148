@@ -1,9 +1,10 @@
 extends GridMap
 
-var mapSize:int = 50
+var mapSize:int = 25
 
-@export var PCScene:PackedScene
-@export var NPCScene:PackedScene
+var TitleScene:PackedScene = load("res://scenes/ui/title_screen.tscn")
+var PCScene:PackedScene = load("res://scenes/characters/pc.tscn")
+var NPCScene:PackedScene = load("res://scenes/characters/npc.tscn")
 
 func _ready() -> void:
 	fillFloor()
@@ -11,13 +12,17 @@ func _ready() -> void:
 	placeCharacter(PCScene, Vector3i.UP)
 	placeCharacter(NPCScene, randomCell())
 
+func _process(_delta: float) -> void:
+	if Input.is_action_just_pressed("ui_cancel"):
+		$ConfirmationDialog.show()
+
 func placeCharacter(character:PackedScene, pos:Vector3i)->bool:
 	if get_cell_item(pos+Vector3i.DOWN) == INVALID_CELL_ITEM or character == null:
 		return false
 	var c:CharacterBase = character.instantiate()
-	add_child(c)
 	c.position = map_to_local(pos)
 	c.setLevelMap(self)
+	add_child(c)
 	return true
 
 func randomCell()->Vector3i:
@@ -54,3 +59,7 @@ func fillNeighbours(x:int,z:int)->bool:
 func _on_limit_body_entered(body: Node3D) -> void:
 	if body is CharacterBase: body.takeDamage()
 	body.global_position = randomCell()
+
+func _on_confirmation_dialog_confirmed() -> void:
+	get_tree().change_scene_to_packed(TitleScene)
+	pass

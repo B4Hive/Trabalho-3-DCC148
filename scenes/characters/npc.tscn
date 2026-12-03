@@ -82,4 +82,6 @@ debug_color = Color(0, 0.6, 0.69803923, 1)
 shape = SubResource("CylinderShape3D_84hc2")
 disabled = true
 
+[node name="NavigationAgent3D" type="NavigationAgent3D" parent="." unique_id=1423357904]
+
 [connection signal="death" from="." to="." method="_on_death"]

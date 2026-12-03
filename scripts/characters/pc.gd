@@ -14,8 +14,6 @@ func _ready() -> void:
 func subProcess()->void:
 	# Camera adustment
 	camera.look_at(collisionBox.global_position)
-	# Exit button cuz my F4 is failing
-	if Input.is_action_just_pressed("ui_cancel"): get_tree().quit()
 	# Attack
 	if Input.is_action_just_pressed("attack") and is_on_floor() and not attacking:
 		attacking = true

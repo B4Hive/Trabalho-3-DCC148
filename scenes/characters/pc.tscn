@@ -1,7 +1,7 @@
 [gd_scene format=3 uid="uid://cwyh4kn6a6njh"]
 
 [ext_resource type="Script" uid="uid://c20yl87n0umjf" path="res://scripts/characters/pc.gd" id="1_eig8x"]
-[ext_resource type="PackedScene" uid="uid://bsbf3oxgrna3r" path="res://scenes/characters/3DGodotRobot.glb" id="2_kif0w"]
+[ext_resource type="PackedScene" uid="uid://71fn0hvhhgaq" path="res://scenes/characters/3DGodotRobot.glb" id="2_kif0w"]
 
 [sub_resource type="CapsuleShape3D" id="CapsuleShape3D_57qmd"]
 radius = 0.4

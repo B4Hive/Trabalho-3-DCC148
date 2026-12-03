@@ -1,6 +1,7 @@
 [gd_scene format=3 uid="uid://b4o688v5o4m7h"]
 
 [ext_resource type="Script" uid="uid://1fwvh0qq0ca1" path="res://scripts/level/level.gd" id="1_aatm3"]
+[ext_resource type="Theme" uid="uid://b02x5nrtb2apd" path="res://assets/theme.tres" id="2_nbgty"]
 
 [sub_resource type="Gradient" id="Gradient_aatm3"]
 
@@ -16,6 +17,8 @@ albedo_texture = SubResource("GradientTexture2D_qpm35")
 [sub_resource type="BoxMesh" id="BoxMesh_yf5fn"]
 material = SubResource("StandardMaterial3D_aatm3")
 size = Vector3(2, 2, 2)
+
+[sub_resource type="NavigationMesh" id="NavigationMesh_mlp16"]
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_aatm3"]
 size = Vector3(2, 2, 2)
@@ -65,6 +68,7 @@ item/1/mesh = SubResource("BoxMesh_yf5fn")
 item/1/mesh_transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0)
 item/1/mesh_cast_shadow = 1
 item/1/shapes = [SubResource("BoxShape3D_aatm3"), Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0)]
+item/1/navigation_mesh = SubResource("NavigationMesh_mlp16")
 item/1/navigation_mesh_transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0)
 item/1/navigation_layers = 1
 item/2/name = "Wall"
@@ -76,7 +80,7 @@ item/2/navigation_mesh_transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 
 item/2/navigation_layers = 1
 item/3/name = "Bush"
 item/3/mesh = SubResource("SphereMesh_aatm3")
-item/3/mesh_transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.75, 0)
+item/3/mesh_transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0)
 item/3/mesh_cast_shadow = 1
 item/3/shapes = []
 item/3/navigation_mesh_transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0)
@@ -92,8 +96,8 @@ metadata/_snap_enabled = true
 
 [sub_resource type="GradientTexture2D" id="GradientTexture2D_h3e3j"]
 gradient = SubResource("Gradient_h3e3j")
-fill = 1
-fill_from = Vector2(0.5, 0.5)
+fill = 3
+fill_from = Vector2(0, 0.5)
 fill_to = Vector2(0, 0)
 repeat = 2
 metadata/_snap_enabled = true
@@ -104,15 +108,19 @@ albedo_texture = SubResource("GradientTexture2D_h3e3j")
 
 [sub_resource type="PlaneMesh" id="PlaneMesh_g4v7s"]
 material = SubResource("StandardMaterial3D_eig8x")
-size = Vector2(500, 500)
+size = Vector2(999, 999)
 
 [node name="Level" type="GridMap" unique_id=562712686]
 mesh_library = SubResource("MeshLibrary_yf5fn")
+bake_navigation = true
 data = {
 "cells": PackedInt32Array(0, 0, 524289, 1, 0, 0, 65535, 0, 0)
 }
 script = ExtResource("1_aatm3")
 metadata/_editor_floor_ = Vector3(0, 0, 0)
+
+[node name="DirectionalLight3D" type="DirectionalLight3D" parent="." unique_id=273517527]
+transform = Transform3D(0.7071068, -0.5, 0.5, 0, 0.7071068, 0.70710677, -0.7071068, -0.5, 0.5, 50, 50, 50)
 
 [node name="Limit" type="Area3D" parent="." unique_id=1501805766]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -1, 0)
@@ -124,4 +132,11 @@ shape = SubResource("BoxShape3D_g4v7s")
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1, 0)
 mesh = SubResource("PlaneMesh_g4v7s")
 
+[node name="ConfirmationDialog" type="ConfirmationDialog" parent="." unique_id=540090936]
+title = "Exit"
+initial_position = 2
+size = Vector2i(201, 108)
+theme = ExtResource("2_nbgty")
+
 [connection signal="body_entered" from="Limit" to="." method="_on_limit_body_entered"]
+[connection signal="confirmed" from="ConfirmationDialog" to="." method="_on_confirmation_dialog_confirmed"]
