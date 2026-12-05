@@ -9,6 +9,7 @@ var ai:BehaviourTreeNode
 
 @onready var nav:NavigationAgent3D = $NavigationAgent3D
 @onready var detection:CollisionShape3D = $Detection/CollisionShape3D
+@onready var attackCooldownTimer:Timer = $AttackCooldownTimer
 var targetting:CharacterBase
 
 func _ready() -> void:
@@ -41,6 +42,19 @@ func subProcess()->void:
 func getRandomTarget()->void:
 	nav.target_position = pickNextTarget()
 
+func canAttack()->bool:
+	return not attacking and attackCooldownTimer.is_stopped() and not targetting == null
+
+func attackTarget()->void:
+	if not canAttack():
+		return
+	attackCooldownTimer.start()
+	attacking = true
+	hitBox.disabled = false
+	await get_tree().create_timer(1).timeout
+	attacking = false
+	hitBox.disabled = true
+
 func movement(delta: float)->void:
 	if nav.is_navigation_finished():
 		stopMovement()
@@ -53,7 +67,7 @@ func movement(delta: float)->void:
 		return
 	velocity.x = direction.x * SPEED
 	velocity.z = direction.z * SPEED
-	var target_yaw := atan2(direction.x, direction.z) #No idea what this does...
+	var target_yaw := atan2(direction.x, direction.z) #TODO No idea what this does...
 	rotation.y = lerp_angle(rotation.y, target_yaw, TURN_SPEED * delta)
 
 func stopMovement()->void:

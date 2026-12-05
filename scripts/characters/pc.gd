@@ -15,9 +15,7 @@ func _ready() -> void:
 
 func subProcess()->void:
 	hud.updateHP(hp, maxHP)
-	# Camera adustment
 	camera.look_at(collisionBox.global_position)
-	# Attack
 	if Input.is_action_just_pressed("attack") and is_on_floor() and not attacking:
 		attacking = true
 		hitBox.disabled = false

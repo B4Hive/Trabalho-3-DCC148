@@ -14,7 +14,9 @@ radius = 0.85
 
 [sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_d0u6y"]
 sky_top_color = Color(0, 0.2509804, 0.7529412, 1)
-sky_horizon_color = Color(0.5019608, 0.5019608, 0.5019608, 1)
+sky_horizon_color = Color(1, 0.5019608, 0, 1)
+ground_bottom_color = Color(0.2, 0.16862746, 0.5019608, 1)
+ground_horizon_color = Color(0, 0.654902, 0.67058825, 1)
 
 [sub_resource type="Sky" id="Sky_yf5fn"]
 sky_material = SubResource("ProceduralSkyMaterial_d0u6y")
@@ -22,6 +24,8 @@ sky_material = SubResource("ProceduralSkyMaterial_d0u6y")
 [sub_resource type="Environment" id="Environment_g4v7s"]
 background_mode = 2
 sky = SubResource("Sky_yf5fn")
+ambient_light_source = 3
+ambient_light_color = Color(1, 1, 1, 1)
 
 [node name="PlayableCharacter" type="CharacterBody3D" unique_id=187795337 groups=["PlayableCharacter"]]
 script = ExtResource("1_eig8x")
