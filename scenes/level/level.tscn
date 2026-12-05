@@ -3,6 +3,8 @@
 [ext_resource type="Script" uid="uid://1fwvh0qq0ca1" path="res://scripts/level/level.gd" id="1_aatm3"]
 [ext_resource type="Theme" uid="uid://b02x5nrtb2apd" path="res://assets/theme.tres" id="2_nbgty"]
 
+[sub_resource type="NavigationMesh" id="NavigationMesh_84hc2"]
+
 [sub_resource type="Gradient" id="Gradient_aatm3"]
 
 [sub_resource type="GradientTexture2D" id="GradientTexture2D_qpm35"]
@@ -110,7 +112,10 @@ albedo_texture = SubResource("GradientTexture2D_h3e3j")
 material = SubResource("StandardMaterial3D_eig8x")
 size = Vector2(999, 999)
 
-[node name="Level" type="GridMap" unique_id=562712686]
+[node name="NavigationRegion3D" type="NavigationRegion3D" unique_id=1006098803]
+navigation_mesh = SubResource("NavigationMesh_84hc2")
+
+[node name="Level" type="GridMap" parent="." unique_id=562712686]
 mesh_library = SubResource("MeshLibrary_yf5fn")
 bake_navigation = true
 data = {
@@ -119,20 +124,20 @@ data = {
 script = ExtResource("1_aatm3")
 metadata/_editor_floor_ = Vector3(0, 0, 0)
 
-[node name="DirectionalLight3D" type="DirectionalLight3D" parent="." unique_id=273517527]
+[node name="DirectionalLight3D" type="DirectionalLight3D" parent="Level" unique_id=273517527]
 transform = Transform3D(0.7071068, -0.5, 0.5, 0, 0.7071068, 0.70710677, -0.7071068, -0.5, 0.5, 50, 50, 50)
 
-[node name="Limit" type="Area3D" parent="." unique_id=1501805766]
+[node name="Limit" type="Area3D" parent="Level" unique_id=1501805766]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -1, 0)
 
-[node name="CollisionShape3D" type="CollisionShape3D" parent="Limit" unique_id=664182504]
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Level/Limit" unique_id=664182504]
 shape = SubResource("BoxShape3D_g4v7s")
 
-[node name="MeshInstance3D" type="MeshInstance3D" parent="Limit" unique_id=160543676]
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Level/Limit" unique_id=160543676]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1, 0)
 mesh = SubResource("PlaneMesh_g4v7s")
 
-[node name="ConfirmationDialog" type="ConfirmationDialog" parent="." unique_id=540090936]
+[node name="ConfirmationDialog" type="ConfirmationDialog" parent="Level" unique_id=540090936]
 title = "Exit"
 initial_position = 2
 size = Vector2i(201, 108)
@@ -140,5 +145,5 @@ theme = ExtResource("2_nbgty")
 ok_button_text = " OK "
 cancel_button_text = " Cancel "
 
-[connection signal="body_entered" from="Limit" to="." method="_on_limit_body_entered"]
-[connection signal="confirmed" from="ConfirmationDialog" to="." method="_on_confirmation_dialog_confirmed"]
+[connection signal="body_entered" from="Level/Limit" to="Level" method="_on_limit_body_entered"]
+[connection signal="confirmed" from="Level/ConfirmationDialog" to="Level" method="_on_confirmation_dialog_confirmed"]

@@ -5,10 +5,12 @@ var mapSize:int = 25
 var TitleScene:PackedScene = load("res://scenes/ui/title_screen.tscn")
 var PCScene:PackedScene = load("res://scenes/characters/pc.tscn")
 var NPCScene:PackedScene = load("res://scenes/characters/npc.tscn")
+@onready var NavRegion:NavigationRegion3D = $".."
 
 func _ready() -> void:
 	fillFloor()
 	#TODO fillLayer
+	NavRegion.bake_navigation_mesh()
 	placeCharacter(PCScene, Vector3i.UP)
 	placeCharacter(NPCScene, randomCell())
 
@@ -52,7 +54,7 @@ func fillNeighbours(x:int,z:int)->bool:
 	if get_cell_item(Vector3i(x,0,z)) == floorID:
 		for i in range(x-1,x+2): for j in range(z-1,z+2):
 			if i < -mapSize or i > mapSize-1 or j < -mapSize or j > mapSize-1: return false
-			if randi_range(0, 100) < 25:
+			if randi_range(0, 100) < 5:
 				set_cell_item(Vector3i(i,0,j), floorID, 0)
 	return true
 

@@ -1,3 +1,4 @@
+@abstract
 class_name CharacterBase
 extends CharacterBody3D
 
@@ -22,7 +23,8 @@ func _process(_delta: float) -> void:
 	subProcess()
 	updatePos()
 
-func subProcess()->void: pass #Implemented on SubClasses
+@abstract
+func subProcess()->void
 
 func setLevelMap(map:GridMap)->void:
 	if not map == null: levelMap = map
@@ -35,7 +37,7 @@ func animationProcess()->void:
 		if velocity.y > 0: animation.play("Jump")
 		else: animation.play("Fall")
 	else:
-		if not velocity == Vector3.ZERO: animation.play("Run")
+		if not velocity.is_zero_approx(): animation.play("Run")
 		else: animation.play("Idle")
 
 func updatePos()->void:

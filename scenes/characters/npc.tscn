@@ -38,7 +38,7 @@ tracks/1/keys = PackedFloat32Array(0, 1, 0, -0.25, 0, 0.33333334, 1, 0, -0.1, -0
 
 [sub_resource type="Animation" id="Animation_bgitj"]
 resource_name = "Fall"
-length = 0.19999999999999998
+length = 0.2
 tracks/0/type = "position_3d"
 tracks/0/imported = false
 tracks/0/enabled = true
@@ -98,7 +98,7 @@ tracks/1/keys = PackedFloat32Array(0, 1, 0, -0.25, 0, 0.5, 1, 0, -0.2, 0, 1, 1, 
 
 [sub_resource type="Animation" id="Animation_urmqq"]
 resource_name = "Jump"
-length = 0.19999999999999998
+length = 0.2
 tracks/0/type = "position_3d"
 tracks/0/imported = false
 tracks/0/enabled = true
@@ -196,5 +196,6 @@ shape = SubResource("CylinderShape3D_84hc2")
 disabled = true
 
 [node name="NavigationAgent3D" type="NavigationAgent3D" parent="." unique_id=1423357904]
+debug_enabled = true
 
 [connection signal="death" from="." to="." method="_on_death"]

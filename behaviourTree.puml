@@ -1,0 +1,37 @@
+@startuml BehaviourTree
+title BehaviourTree
+
+[*] --> Root
+Root: is the player on view range?
+
+Root --> Aggro: yes
+Aggro: is the player on hit range?
+
+Aggro --> Attack: yes
+Attack : hit the player
+Attack --> [*]
+
+Aggro --> GoToTarget: no
+GoToTarget: > Sequence >
+
+GoToTarget --> Target
+Target: set player as navigation target
+Target --> [*]
+Target --> Moving
+
+GoToTarget --> Moving
+
+Root --> Passive: no
+Passive: is the navigation finished?
+
+Passive --> Idle: yes
+Idle: X% chance to remain idle
+Idle --> [*]
+
+Passive --> Moving: no
+Moving: go to the next navigation point
+Moving --> [*]
+
+'note right of Moving: same node for 2 paths, 2nd for both paths
+
+@enduml
