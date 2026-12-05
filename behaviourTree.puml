@@ -22,16 +22,14 @@ Target --> Moving
 GoToTarget --> Moving
 
 Root --> Passive: no
-Passive: is the navigation finished?
+Passive: is the target within arrival distance?
 
 Passive --> Idle: yes
-Idle: X% chance to remain idle
+Idle: 1% chance to move to a random position
 Idle --> [*]
 
 Passive --> Moving: no
 Moving: go to the next navigation point
 Moving --> [*]
-
-'note right of Moving: same node for 2 paths, 2nd for both paths
 
 @enduml

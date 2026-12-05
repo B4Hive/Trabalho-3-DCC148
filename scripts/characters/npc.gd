@@ -1,9 +1,9 @@
+class_name NPC
 extends CharacterBase
 
 const SPEED = 5.0
 const JUMP_VELOCITY = 5.0
 const TURN_SPEED = 2.0
-const ARRIVAL_THRESHOLD = 0.5
 
 var ai:BehaviourTreeNode
 
@@ -12,7 +12,7 @@ var ai:BehaviourTreeNode
 func _ready() -> void:
 	targetGroup = "PlayableCharacter"
 	$HitBox.body_entered.connect(_on_hit_box_body_entered)
-	nav.target_position = pickNextTarget()
+	nav.target_position = global_position
 	setAITree()
 
 func setAITree()->void:
@@ -37,20 +37,30 @@ func subProcess()->void:
 	ai.process(self)
 
 func getRandomTarget()->void:
-	var dist := nav.target_position - global_position
-	dist.y = 0.0
-	if dist.length() < ARRIVAL_THRESHOLD or nav.is_navigation_finished():
-		nav.target_position = pickNextTarget()
+	nav.target_position = pickNextTarget()
 
-func _physics_process(delta: float) -> void:
-	if not is_on_floor():
-		velocity += get_gravity() * delta
-	var direction: Vector3 = (nav.get_next_path_position() - global_position).normalized()
-	direction.y = 0.0
+func movement(delta: float)->void:
+	if nav.is_navigation_finished():
+		stopMovement()
+		return
+	var direction:Vector3 = nav.get_next_path_position() - global_position
+	direction.y = 0
+	direction = direction.normalized()
+	if direction.is_zero_approx():
+		stopMovement()
+		return
 	velocity.x = direction.x * SPEED
 	velocity.z = direction.z * SPEED
 	var target_yaw := atan2(direction.x, direction.z) #No idea what this does...
 	rotation.y = lerp_angle(rotation.y, target_yaw, TURN_SPEED * delta)
+
+func stopMovement()->void:
+	velocity.x = 0
+	velocity.z = 0
+
+func _physics_process(delta: float) -> void:
+	if not is_on_floor():
+		velocity += get_gravity() * delta
 	move_and_slide()
 
 func pickNextTarget() -> Vector3:
