@@ -8,6 +8,8 @@ const TURN_SPEED = 2.0
 var ai:BehaviourTreeNode
 
 @onready var nav:NavigationAgent3D = $NavigationAgent3D
+@onready var detection:CollisionShape3D = $Detection/CollisionShape3D
+var targetting:CharacterBase
 
 func _ready() -> void:
 	targetGroup = "PlayableCharacter"
@@ -74,3 +76,11 @@ func pickNextTarget() -> Vector3:
 func _on_death() -> void:
 	#TODO add points to the player
 	queue_free()
+
+func _on_detection_body_entered(body:CharacterBase) -> void:
+	if body.get_groups().has("PlayableCharacter"):
+		targetting = body
+
+func _on_detection_body_exited(body: Node3D) -> void:
+	if body.get_groups().has("PlayableCharacter"):
+		targetting = null
