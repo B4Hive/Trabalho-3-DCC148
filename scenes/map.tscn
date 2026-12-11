@@ -1,6 +1,6 @@
 [gd_scene format=3 uid="uid://xt7g6i6eewqe"]
 
-[ext_resource type="Script" uid="uid://bdl0ipgctvcg" path="res://scripts/map.gd" id="1_c7s6e"]
+[ext_resource type="Script" uid="uid://bdl0ipgctvcg" path="res://scripts/map.gd" id="1_4xfga"]
 
 [sub_resource type="NavigationMesh" id="NavigationMesh_q4dkg"]
 geometry_parsed_geometry_type = 1
@@ -96,4 +96,8 @@ navigation_mesh = SubResource("NavigationMesh_q4dkg")
 [node name="GridMap" type="GridMap" parent="." unique_id=1399406283]
 mesh_library = SubResource("MeshLibrary_lq4m8")
 cell_size = Vector3(1, 1, 1)
-script = ExtResource("1_c7s6e")
+script = ExtResource("1_4xfga")
+
+[node name="DirectionalLight3D" type="DirectionalLight3D" parent="." unique_id=382155705]
+transform = Transform3D(1, 0, 0, 0, 0.70710677, 0.70710677, 0, -0.70710677, 0.70710677, 0, 100, 0)
+light_energy = 0.5

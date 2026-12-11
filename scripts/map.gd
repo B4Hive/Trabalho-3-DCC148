@@ -1,10 +1,20 @@
 class_name Map
 extends GridMap
 
+enum mapMode {
+	NONE,
+	OVERLAND,
+	DUNGEON
+} #TODO: i'll use this to change the map generation modes between openworld and dungeon cuz i want both
+var mode:mapMode = mapMode.NONE
+
 var genRange:int = 32
 
 func _ready() -> void:
 	setCenter(Vector3i.ZERO)
+
+func setMapMode(newMode:mapMode)->void:
+	mode = newMode
 
 func setCenter(pos:Vector3i)->void:
 	genFloor(pos)
@@ -22,7 +32,6 @@ func genTree(root:Vector3i)->void:
 	var trunkID := mesh_library.find_item_by_name("TreeTrunk")
 	var tipID := mesh_library.find_item_by_name("TreeTip")
 	var bushID := mesh_library.find_item_by_name("Bush")
-	#for i in range(3):
 	var pos := root + Vector3i.UP
 	if get_cell_item(pos) == INVALID_CELL_ITEM:
 		set_cell_item(pos, trunkID)
