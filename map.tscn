@@ -1,0 +1,102 @@
+[gd_scene format=3 uid="uid://xt7g6i6eewqe"]
+
+[ext_resource type="Script" uid="uid://bdl0ipgctvcg" path="res://map.gd" id="1_c7s6e"]
+
+[sub_resource type="NavigationMesh" id="NavigationMesh_q4dkg"]
+geometry_parsed_geometry_type = 1
+
+[sub_resource type="Gradient" id="Gradient_gc0wv"]
+
+[sub_resource type="GradientTexture2D" id="GradientTexture2D_g21fd"]
+gradient = SubResource("Gradient_gc0wv")
+fill_to = Vector2(1, 1)
+metadata/_snap_enabled = true
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_ex0vt"]
+albedo_color = Color(0, 0.5019608, 0, 1)
+albedo_texture = SubResource("GradientTexture2D_g21fd")
+
+[sub_resource type="BoxMesh" id="BoxMesh_sxjfa"]
+material = SubResource("StandardMaterial3D_ex0vt")
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_sxjfa"]
+
+[sub_resource type="Gradient" id="Gradient_ex0vt"]
+
+[sub_resource type="GradientTexture2D" id="GradientTexture2D_2f8na"]
+gradient = SubResource("Gradient_ex0vt")
+fill_to = Vector2(1, 1)
+metadata/_snap_enabled = true
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_hpcdw"]
+albedo_color = Color(0.5019608, 0.2509804, 0, 1)
+albedo_texture = SubResource("GradientTexture2D_2f8na")
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_t10dy"]
+material = SubResource("StandardMaterial3D_hpcdw")
+height = 1.0
+
+[sub_resource type="CylinderShape3D" id="CylinderShape3D_8vn27"]
+height = 1.0
+
+[sub_resource type="Gradient" id="Gradient_g21fd"]
+
+[sub_resource type="GradientTexture2D" id="GradientTexture2D_cl1u6"]
+gradient = SubResource("Gradient_g21fd")
+fill_to = Vector2(1, 1)
+metadata/_snap_enabled = true
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_uiu3u"]
+albedo_color = Color(0.5019608, 0.2509804, 0, 1)
+albedo_texture = SubResource("GradientTexture2D_cl1u6")
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_dq7ln"]
+material = SubResource("StandardMaterial3D_uiu3u")
+top_radius = 0.0
+height = 1.0
+
+[sub_resource type="CylinderShape3D" id="CylinderShape3D_8sk4l"]
+height = 1.0
+
+[sub_resource type="QuadMesh" id="QuadMesh_semls"]
+
+[sub_resource type="Gradient" id="Gradient_tf3up"]
+
+[sub_resource type="GradientTexture2D" id="GradientTexture2D_jwom1"]
+gradient = SubResource("Gradient_tf3up")
+fill_to = Vector2(1, 1)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_wmuku"]
+albedo_color = Color(0, 0.5019608, 0, 1)
+albedo_texture = SubResource("GradientTexture2D_jwom1")
+
+[sub_resource type="SphereMesh" id="SphereMesh_u4say"]
+material = SubResource("StandardMaterial3D_wmuku")
+radius = 2.0
+height = 2.0
+
+[sub_resource type="MeshLibrary" id="MeshLibrary_lq4m8"]
+item/0/name = "Floor"
+item/0/mesh = SubResource("BoxMesh_sxjfa")
+item/0/shapes = [SubResource("BoxShape3D_sxjfa"), Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0)]
+item/1/name = "TreeTrunk"
+item/1/mesh = SubResource("CylinderMesh_t10dy")
+item/1/shapes = [SubResource("CylinderShape3D_8vn27"), Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0)]
+item/2/name = "TreeTip"
+item/2/mesh = SubResource("CylinderMesh_dq7ln")
+item/2/shapes = [SubResource("CylinderShape3D_8sk4l"), Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0)]
+item/3/name = "TreeBranch"
+item/3/mesh = SubResource("QuadMesh_semls")
+item/4/name = "Bush"
+item/4/mesh = SubResource("SphereMesh_u4say")
+
+[node name="Map" type="NavigationRegion3D" unique_id=181179018]
+navigation_mesh = SubResource("NavigationMesh_q4dkg")
+
+[node name="GridMap" type="GridMap" parent="." unique_id=1399406283]
+mesh_library = SubResource("MeshLibrary_lq4m8")
+cell_size = Vector3(1, 1, 1)
+script = ExtResource("1_c7s6e")
+
+[node name="DirectionalLight3D" type="DirectionalLight3D" parent="." unique_id=613644404]
+transform = Transform3D(0.14644662, 0.8535533, -0.49999997, -0.49999997, 0.49999997, 0.70710677, 0.8535533, 0.14644662, 0.49999997, 100, 100, 100)
