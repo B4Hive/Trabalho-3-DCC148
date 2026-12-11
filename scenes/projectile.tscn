@@ -1,6 +1,6 @@
 [gd_scene format=3 uid="uid://vg38cnwgvd84"]
 
-[ext_resource type="Script" uid="uid://b682jxlta1yik" path="res://projectile.gd" id="1_a85iw"]
+[ext_resource type="Script" uid="uid://b682jxlta1yik" path="res://scripts/projectile.gd" id="1_a85iw"]
 
 [sub_resource type="SphereMesh" id="SphereMesh_guifb"]
 radius = 0.1
