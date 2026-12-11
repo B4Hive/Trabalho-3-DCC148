@@ -1,0 +1,22 @@
+[gd_scene format=3 uid="uid://byqnreo7dnnpr"]
+
+[ext_resource type="PackedScene" uid="uid://c45j0etvmryq" path="res://assets/3DGodotRobot.glb" id="1_agfs1"]
+[ext_resource type="Script" uid="uid://bk18lukhb16ly" path="res://scripts/character.gd" id="1_rkhd4"]
+
+[sub_resource type="CapsuleShape3D" id="CapsuleShape3D_lrhn5"]
+radius = 0.35
+height = 1.75
+
+[node name="Character" type="CharacterBody3D" unique_id=642154870]
+script = ExtResource("1_rkhd4")
+
+[node name="3DGodotRobot" parent="." unique_id=1345700491 instance=ExtResource("1_agfs1")]
+transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, 0, 0, 0)
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=1507162921]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.875, 0)
+shape = SubResource("CapsuleShape3D_lrhn5")
+debug_color = Color(0, 0.6, 0.69803923, 1)
+
+[node name="Camera3D" type="Camera3D" parent="." unique_id=720762465]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1, 3)
