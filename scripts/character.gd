@@ -6,11 +6,12 @@ const JUMP_VELOCITY = 5
 
 @onready var animation:AnimationPlayer = $"3DGodotRobot/AnimationPlayer"
 
-const CAMERA_SPEED = 2
+const CAMERA_SPEED = 0.75
 @onready var camera:Camera3D = $Camera3D
 var map:Map
 
 @onready var collisionBox:CollisionShape3D = $CollisionShape3D
+@onready var projectile:PackedScene = load("res://projectile.tscn")
 
 func _ready() -> void:
 	setMap($"../NavigationRegion3D/GridMap") #TODO: remove this from here and add to the level
@@ -34,9 +35,14 @@ func _physics_process(delta: float) -> void:
 		velocity += get_gravity() * delta
 		if velocity.y > 0: animation.play("Jump2")
 		else: animation.play("Fall2")
+	if animation.is_playing() and (animation.assigned_animation == "Attack1" or animation.assigned_animation == "Hurt"): return
 	elif Input.is_action_just_pressed("attack"):
 		animation.play("Attack1")
-	if animation.is_playing() and (animation.assigned_animation == "Attack1" or animation.assigned_animation == "Hurt"): return
+		#TODO: attack handling here is bugging
+		var p:Projectile = projectile.instantiate()
+		get_tree().current_scene.add_child(p)
+		p.global_position = global_position -global_transform.basis.z + Vector3.UP
+		p.setDirection(global_position.direction_to(p.global_position) + Vector3.UP)
 	if Input.is_action_just_pressed("jump") and is_on_floor():
 		velocity.y = JUMP_VELOCITY
 	var input_dir := Input.get_vector("left", "right", "up", "down")
