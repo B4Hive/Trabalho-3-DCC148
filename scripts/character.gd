@@ -11,10 +11,10 @@ const CAMERA_SPEED = 0.75
 var map:Map
 
 @onready var collisionBox:CollisionShape3D = $CollisionShape3D
-@onready var projectile:PackedScene = load("res://projectile.tscn")
+@onready var projectile:PackedScene = load("res://scenes/projectile.tscn")
 
 func _ready() -> void:
-	setMap($"../NavigationRegion3D/GridMap") #TODO: remove this from here and add to the level
+	setMap($"../GridMap") #TODO: remove this from here and add to the level
 
 func _process(_delta: float) -> void:
 	camera.look_at(collisionBox.global_position + Vector3.UP)
@@ -33,9 +33,9 @@ func _input(event: InputEvent) -> void:
 func _physics_process(delta: float) -> void:
 	if not is_on_floor():
 		velocity += get_gravity() * delta
-		if velocity.y > 0: animation.play("Jump2")
-		else: animation.play("Fall2")
-	if animation.is_playing() and (animation.assigned_animation == "Attack1" or animation.assigned_animation == "Hurt"): return
+		if velocity.y > 0: animation.play("Jump")
+		elif velocity.y < 0: animation.play("Fall2")
+	if animation.is_playing() and animation.assigned_animation == "Hurt": return
 	elif Input.is_action_just_pressed("attack"):
 		animation.play("Attack1")
 		#TODO: attack handling here is bugging
@@ -43,6 +43,7 @@ func _physics_process(delta: float) -> void:
 		get_tree().current_scene.add_child(p)
 		p.global_position = global_position -global_transform.basis.z + Vector3.UP
 		p.setDirection(global_position.direction_to(p.global_position) + Vector3.UP)
+	if animation.is_playing() and animation.assigned_animation == "Attack1": return
 	if Input.is_action_just_pressed("jump") and is_on_floor():
 		velocity.y = JUMP_VELOCITY
 	var input_dir := Input.get_vector("left", "right", "up", "down")
@@ -50,11 +51,11 @@ func _physics_process(delta: float) -> void:
 	if direction:
 		velocity.x = direction.x * SPEED
 		velocity.z = direction.z * SPEED
-		animation.play("Run")
+		if is_on_floor(): animation.play("Run")
 	else:
 		velocity.x = move_toward(velocity.x, 0, SPEED)
 		velocity.z = move_toward(velocity.z, 0, SPEED)
-		animation.play("Idle")
+		if is_on_floor(): animation.play("Idle")
 	move_and_slide()
 
 func setMap(node:Map)->void:
