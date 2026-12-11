@@ -1,7 +1,7 @@
 class_name Map
 extends GridMap
 
-var genRange:int = 10
+var genRange:int = 32
 
 func _ready() -> void:
 	setCenter(Vector3i.ZERO)
