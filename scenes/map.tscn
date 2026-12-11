@@ -1,9 +1,7 @@
 [gd_scene format=3 uid="uid://xt7g6i6eewqe"]
 
 [ext_resource type="Script" uid="uid://bdl0ipgctvcg" path="res://scripts/map.gd" id="1_4xfga"]
-
-[sub_resource type="NavigationMesh" id="NavigationMesh_q4dkg"]
-geometry_parsed_geometry_type = 1
+[ext_resource type="NavigationMesh" uid="uid://boa2o0j8yrplc" path="res://assets/navigation_mesh.tres" id="1_paxxb"]
 
 [sub_resource type="Gradient" id="Gradient_gc0wv"]
 
@@ -75,10 +73,11 @@ material = SubResource("StandardMaterial3D_wmuku")
 radius = 2.0
 height = 2.0
 
-[sub_resource type="MeshLibrary" id="MeshLibrary_lq4m8"]
+[sub_resource type="MeshLibrary" id="MeshLibrary_jlwlb"]
 item/0/name = "Floor"
 item/0/mesh = SubResource("BoxMesh_sxjfa")
 item/0/shapes = [SubResource("BoxShape3D_sxjfa"), Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0)]
+item/0/navigation_mesh = ExtResource("1_paxxb")
 item/1/name = "TreeTrunk"
 item/1/mesh = SubResource("CylinderMesh_t10dy")
 item/1/shapes = [SubResource("CylinderShape3D_8vn27"), Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0)]
@@ -90,14 +89,13 @@ item/3/mesh = SubResource("QuadMesh_semls")
 item/4/name = "Bush"
 item/4/mesh = SubResource("SphereMesh_u4say")
 
-[node name="Map" type="NavigationRegion3D" unique_id=181179018]
-navigation_mesh = SubResource("NavigationMesh_q4dkg")
-
-[node name="GridMap" type="GridMap" parent="." unique_id=1399406283]
-mesh_library = SubResource("MeshLibrary_lq4m8")
+[node name="GridMap" type="GridMap" unique_id=1399406283]
+mesh_library = SubResource("MeshLibrary_jlwlb")
 cell_size = Vector3(1, 1, 1)
+bake_navigation = true
 script = ExtResource("1_4xfga")
+metadata/_editor_floor_ = Vector3(0, 7, 0)
 
 [node name="DirectionalLight3D" type="DirectionalLight3D" parent="." unique_id=382155705]
-transform = Transform3D(1, 0, 0, 0, 0.70710677, 0.70710677, 0, -0.70710677, 0.70710677, 0, 100, 0)
+transform = Transform3D(1, 0, 0, 0, 0.7071068, 0.7071068, 0, -0.7071068, 0.7071068, 0, 100, 0)
 light_energy = 0.5
