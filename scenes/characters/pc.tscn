@@ -1,7 +1,7 @@
 [gd_scene format=3 uid="uid://cwyh4kn6a6njh"]
 
 [ext_resource type="Script" uid="uid://c20yl87n0umjf" path="res://scripts/characters/pc.gd" id="1_eig8x"]
-[ext_resource type="PackedScene" uid="uid://71fn0hvhhgaq" path="res://scenes/characters/3DGodotRobot.glb" id="2_kif0w"]
+[ext_resource type="PackedScene" uid="uid://71fn0hvhhgaq" path="res://assets/3DGodotRobot.glb" id="2_kif0w"]
 [ext_resource type="PackedScene" uid="uid://1w81cw8b4x0o" path="res://scenes/ui/hud.tscn" id="3_tr2p6"]
 
 [sub_resource type="CapsuleShape3D" id="CapsuleShape3D_57qmd"]
@@ -51,5 +51,7 @@ environment = SubResource("Environment_g4v7s")
 current = true
 
 [node name="HUD" parent="." unique_id=371835795 instance=ExtResource("3_tr2p6")]
+
+[node name="AttackCooldownTimer" type="Timer" parent="." unique_id=683766363]
 
 [connection signal="death" from="." to="." method="_on_death"]

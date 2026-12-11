@@ -200,16 +200,15 @@ shape = SubResource("CylinderShape3D_84hc2")
 disabled = true
 
 [node name="NavigationAgent3D" type="NavigationAgent3D" parent="." unique_id=1423357904]
-debug_enabled = true
-
-[node name="AttackCooldownTimer" type="Timer" parent="." unique_id=1652751194]
-wait_time = 2.0
-one_shot = true
 
 [node name="Detection" type="Area3D" parent="." unique_id=1720482605]
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="Detection" unique_id=767228212]
 shape = SubResource("CylinderShape3D_yf5fn")
+
+[node name="AttackCooldownTimer" type="Timer" parent="." unique_id=1652751194]
+wait_time = 0.5
+one_shot = true
 
 [connection signal="death" from="." to="." method="_on_death"]
 [connection signal="body_entered" from="Detection" to="." method="_on_detection_body_entered"]

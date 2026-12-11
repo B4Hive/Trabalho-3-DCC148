@@ -4,6 +4,8 @@ extends CharacterBase
 const SPEED = 5.0
 const JUMP_VELOCITY = 5.0
 const TURN_SPEED = 2.0
+const PRE_ATTACK_DELAY = 0.5
+const ATTACK_COOLDOWN = 1.5
 
 var ai:BehaviourTreeNode
 
@@ -43,11 +45,15 @@ func getRandomTarget()->void:
 	nav.target_position = pickNextTarget()
 
 func canAttack()->bool:
-	return not attacking and attackCooldownTimer.is_stopped() and not targetting == null
+	var isHurt:bool = animation.is_playing() and animation.assigned_animation == "Hurt"
+	var hasTarget:bool = targetting != null
+	var offCooldown:bool = attackCooldownTimer.is_stopped()
+	return hasTarget and not attacking and not isHurt and offCooldown
 
 func attackTarget()->void:
 	if not canAttack():
 		return
+	attackCooldownTimer.wait_time = ATTACK_COOLDOWN
 	attackCooldownTimer.start()
 	attacking = true
 	hitBox.disabled = false
@@ -94,7 +100,12 @@ func _on_death() -> void:
 func _on_detection_body_entered(body:CharacterBase) -> void:
 	if body.get_groups().has("PlayableCharacter"):
 		targetting = body
+		if not attacking and (attackCooldownTimer.is_stopped() or attackCooldownTimer.wait_time == PRE_ATTACK_DELAY):
+			attackCooldownTimer.wait_time = PRE_ATTACK_DELAY
+			attackCooldownTimer.start()
 
 func _on_detection_body_exited(body: Node3D) -> void:
 	if body.get_groups().has("PlayableCharacter"):
 		targetting = null
+		if attackCooldownTimer.wait_time == PRE_ATTACK_DELAY:
+			attackCooldownTimer.stop()

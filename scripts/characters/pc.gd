@@ -13,6 +13,15 @@ func _ready() -> void:
 	targetGroup = "NonPlayableCharacter"
 	$HitBox.body_entered.connect(_on_hit_box_body_entered)
 
+func _input(event: InputEvent) -> void:
+	if event is InputEventMouseMotion:
+		var dx = event.relative.x
+		var dy = event.relative.y
+		camera.position.y += dy * CAMERA_SPEED * get_process_delta_time()
+		camera.position.y = clamp(camera.position.y, 0.5, 5)
+		camera.position.x += dx * CAMERA_SPEED * get_process_delta_time()
+		camera.position.x = clamp(camera.position.x, -5, 5)
+
 func subProcess()->void:
 	hud.updateHP(hp, maxHP)
 	camera.look_at(collisionBox.global_position)

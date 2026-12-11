@@ -2,6 +2,7 @@
 
 [sub_resource type="SystemFont" id="SystemFont_yf5fn"]
 font_names = PackedStringArray("Lucida Console")
+subpixel_positioning = 0
 
 [sub_resource type="FontVariation" id="FontVariation_g4v7s"]
 base_font = SubResource("SystemFont_yf5fn")

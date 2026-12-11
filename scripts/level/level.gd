@@ -1,11 +1,12 @@
 extends GridMap
 
-var mapSize:int = 25
+var mapSize:int = 50
 
 var TitleScene:PackedScene = load("res://scenes/ui/title_screen.tscn")
 var PCScene:PackedScene = load("res://scenes/characters/pc.tscn")
 var NPCScene:PackedScene = load("res://scenes/characters/npc.tscn")
 @onready var NavRegion:NavigationRegion3D = $".."
+@onready var exitConfirmation:ConfirmationDialog = $ConfirmationDialog
 
 func _ready() -> void:
 	fillFloor()
@@ -16,7 +17,11 @@ func _ready() -> void:
 
 func _process(_delta: float) -> void:
 	if Input.is_action_just_pressed("ui_cancel"):
-		$ConfirmationDialog.show()
+		exitConfirmation.show()
+	if exitConfirmation.visible:
+		Input.mouse_mode = Input.MOUSE_MODE_VISIBLE
+	else:
+		Input.mouse_mode = Input.MOUSE_MODE_CAPTURED
 
 func placeCharacter(character:PackedScene, pos:Vector3i)->bool:
 	if get_cell_item(pos+Vector3i.DOWN) == INVALID_CELL_ITEM or character == null:
@@ -54,7 +59,7 @@ func fillNeighbours(x:int,z:int)->bool:
 	if get_cell_item(Vector3i(x,0,z)) == floorID:
 		for i in range(x-1,x+2): for j in range(z-1,z+2):
 			if i < -mapSize or i > mapSize-1 or j < -mapSize or j > mapSize-1: return false
-			if randi_range(0, 100) < 5:
+			if randi_range(0, 100) < 10:
 				set_cell_item(Vector3i(i,0,j), floorID, 0)
 	return true
 
@@ -65,4 +70,3 @@ func _on_limit_body_entered(body: Node3D) -> void:
 
 func _on_confirmation_dialog_confirmed() -> void:
 	get_tree().change_scene_to_packed(TitleScene)
-	pass
