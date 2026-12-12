@@ -128,6 +128,9 @@ height = 1.75
 [sub_resource type="SphereShape3D" id="SphereShape3D_4gyqm"]
 radius = 16.0
 
+[sub_resource type="CapsuleShape3D" id="CapsuleShape3D_4gyqm"]
+height = 3.5
+
 [node name="Enemy" type="CharacterBody3D" unique_id=1101884118]
 script = ExtResource("1_4gyqm")
 
@@ -151,5 +154,17 @@ avoidance_enabled = true
 [node name="CollisionShape3D" type="CollisionShape3D" parent="DetectionRange" unique_id=44690975]
 shape = SubResource("SphereShape3D_4gyqm")
 
+[node name="HitBox" type="Area3D" parent="." unique_id=516546431]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="HitBox" unique_id=1628827268]
+transform = Transform3D(1, 0, 0, 0, -4.371139e-08, 1, 0, -1, -4.371139e-08, 0, 0.875, 0)
+shape = SubResource("CapsuleShape3D_4gyqm")
+disabled = true
+
+[node name="CoolDownTimer" type="Timer" parent="HitBox" unique_id=183535372]
+wait_time = 2.0
+one_shot = true
+
 [connection signal="body_entered" from="DetectionRange" to="." method="_on_detection_range_body_entered"]
 [connection signal="body_exited" from="DetectionRange" to="." method="_on_detection_range_body_exited"]
+[connection signal="body_entered" from="HitBox" to="." method="_on_hit_box_body_entered"]

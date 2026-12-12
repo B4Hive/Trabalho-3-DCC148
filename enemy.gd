@@ -8,13 +8,26 @@ const JUMP_VELOCITY = 4.5
 
 @onready var navigation:NavigationAgent3D = $NavigationAgent3D
 var target:PlayableCharacter = null
+@onready var hitBox:CollisionShape3D = $HitBox/CollisionShape3D
+@onready var cooldown:Timer = $HitBox/CoolDownTimer
 
 func _process(_delta: float) -> void:
-	pass
+	if target != null and global_position.distance_to(target.global_position) < 1.75 and cooldown.is_stopped():
+		attack()
+
+func attack()->void:
+	if animation.is_playing() and animation.assigned_animation != "Attack":
+		animation.play("Attack")
+		await get_tree().create_timer(0.25).timeout
+		hitBox.disabled = false
+		await animation.animation_finished
+		hitBox.disabled = true
+		cooldown.start()
 
 func _physics_process(delta: float) -> void:
 	if not is_on_floor():
 		velocity += get_gravity() * delta
+	if animation.is_playing() and animation.assigned_animation == "Attack": return
 	if not target == null:
 		navigation.target_position = target.global_position
 	var direction := global_position.direction_to(navigation.get_next_path_position())
@@ -42,3 +55,6 @@ func _on_detection_range_body_exited(body: Node3D) -> void:
 
 func takeDamage()->void:
 	queue_free() #TODO: replace when i add HP
+
+func _on_hit_box_body_entered(body: Node3D) -> void:
+	if body is PlayableCharacter: print(body)
