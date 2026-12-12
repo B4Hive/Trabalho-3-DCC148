@@ -2,25 +2,25 @@ class_name Map
 extends GridMap
 
 enum mapMode {
-	NONE,
 	OVERLAND,
 	DUNGEON
 } #TODO: i'll use this to change the map generation modes between openworld and dungeon cuz i want both
-var mode:mapMode = mapMode.NONE
+var mode:mapMode = mapMode.OVERLAND
 
 var genRange:int = 32
 
-#TEST
+signal enemyDeath
+
 @onready var enemy:PackedScene = load("res://enemy.tscn")
 
 func _ready() -> void:
-	setCenter(Vector3i.ZERO)
+	pass#genFloorAround(Vector3i.ZERO)
 
 func setMapMode(newMode:mapMode)->void:
 	mode = newMode
 
-func setCenter(pos:Vector3i)->void:
-	genFloor(pos)
+func genFloorAround(pos:Vector3i)->void:
+	if mode == mapMode.OVERLAND: genFloor(pos)
 
 func genFloor(center:Vector3i)->void:
 	#TODO: if there's enough time i want to use one of the terrain algorithms here for elevated terrain in a minecraft-like visual
@@ -31,10 +31,8 @@ func genFloor(center:Vector3i)->void:
 			set_cell_item(pos, floorID)
 			if randf() < 0.01:
 				genTree(pos)
-			if randf() < 0.001: #TODO remove this
-				var e:Enemy = enemy.instantiate()
-				add_child(e)
-				e.global_position = pos + Vector3i.UP
+			if randf() < 0.001:
+				placeEnemy(pos)
 
 func genTree(root:Vector3i)->void:
 	var trunkID := mesh_library.find_item_by_name("TreeTrunk")
@@ -54,3 +52,12 @@ func genTree(root:Vector3i)->void:
 			pos += Vector3i.UP
 			set_cell_item(pos, bushID)
 		else: pos += Vector3i.UP
+
+func placeEnemy(pos:Vector3i)->void:
+	var e:Enemy = enemy.instantiate()
+	add_child(e)
+	e.global_position = pos + Vector3i.UP
+	e.death.connect(_on_enemy_death)
+
+func _on_enemy_death() -> void:
+	enemyDeath.emit()
