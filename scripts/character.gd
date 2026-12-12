@@ -36,7 +36,7 @@ func _physics_process(delta: float) -> void:
 		if velocity.y > 0: animation.play("Jump")
 		elif velocity.y < 0: animation.play("Fall2")
 	if animation.is_playing() and animation.assigned_animation == "Hurt": return
-	elif Input.is_action_just_pressed("attack"):
+	elif Input.is_action_just_pressed("attack") and not (animation.is_playing() and animation.assigned_animation == "Attack1"):
 		animation.play("Attack1")
 		#TODO: attack handling here is bugging
 		var p:Projectile = projectile.instantiate()
