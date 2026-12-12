@@ -12,7 +12,6 @@ func _process(_delta: float) -> void:
 func _on_confirmation_dialog_confirmed() -> void:
 	get_tree().quit()
 
-
 func _on_character_death() -> void:
 	print("Death")
 	get_tree().quit() #TODO: Plyer death
