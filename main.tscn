@@ -12,12 +12,12 @@ script = ExtResource("1_h2yge")
 initial_position = 1
 dialog_text = "Exit?"
 
-[node name="Character" parent="." unique_id=642154870 instance=ExtResource("2_h2yge")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2, 0)
-top_level = true
-
 [node name="GridMap" parent="." unique_id=1399406283 instance=ExtResource("1_0xm2m")]
 mesh_library = ExtResource("4_1bvp3")
 
+[node name="Character" parent="GridMap" unique_id=642154870 instance=ExtResource("2_h2yge")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2, 0)
+top_level = true
+
 [connection signal="confirmed" from="ConfirmationDialog" to="." method="_on_confirmation_dialog_confirmed"]
-[connection signal="death" from="Character" to="." method="_on_character_death"]
+[connection signal="death" from="GridMap/Character" to="." method="_on_character_death"]

@@ -23,7 +23,7 @@ var score:int = 0
 
 func _ready() -> void:
 	hp = int(MAX_HP)
-	setMap($"../GridMap") #TODO: remove this from here and add to the level
+	setMap($"..") #TODO: remove this from here and add to the level
 
 func _process(_delta: float) -> void:
 	camera.look_at(collisionBox.global_position + Vector3.UP)

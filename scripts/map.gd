@@ -22,6 +22,7 @@ func setMapMode(newMode:mapMode)->void:
 
 func genFloorAround(pos:Vector3i)->void:
 	if mode == mapMode.OVERLAND: genFloor(pos)
+	elif mode == mapMode.DUNGEON: genDungeon()
 
 func genFloor(center:Vector3i)->void:
 	#TODO: if there's enough time i want to use one of the terrain algorithms here for elevated terrain in a minecraft-like visual
@@ -70,5 +71,5 @@ func placePortal(pos:Vector3i)->void:
 	add_child(p)
 	p.global_position = pos + (Vector3i.UP * 2)
 
-func generateDungeon()->void:
+func genDungeon()->void:
 	pass
