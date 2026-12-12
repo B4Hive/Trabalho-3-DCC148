@@ -6,7 +6,7 @@ const JUMP_VELOCITY = 5
 
 @onready var animation:AnimationPlayer = $"3DGodotRobot/AnimationPlayer"
 
-const CAMERA_SPEED = 0.75
+const CAMERA_SPEED = 0.5
 @onready var camera:Camera3D = $Camera3D
 var map:Map
 
