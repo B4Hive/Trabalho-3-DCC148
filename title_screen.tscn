@@ -1,0 +1,79 @@
+[gd_scene format=3 uid="uid://d0hur2vumccyp"]
+
+[ext_resource type="Theme" uid="uid://b886mas58703s" path="res://assets/theme.tres" id="1_v6p8y"]
+[ext_resource type="Script" uid="uid://bsf5tg0s3qp8l" path="res://title_screen.gd" id="2_ak2if"]
+
+[sub_resource type="Gradient" id="Gradient_1s85s"]
+colors = PackedColorArray(0, 0, 0, 1, 0.5019608, 0, 0.5019608, 1)
+
+[sub_resource type="GradientTexture2D" id="GradientTexture2D_1s85s"]
+gradient = SubResource("Gradient_1s85s")
+width = 1280
+height = 1280
+fill_to = Vector2(1, 1)
+metadata/_snap_enabled = true
+
+[node name="TitleScreen" type="Control" unique_id=1013976607]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme = ExtResource("1_v6p8y")
+script = ExtResource("2_ak2if")
+
+[node name="BackgroundHolder" type="Control" parent="." unique_id=683685921]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+grow_horizontal = 2
+grow_vertical = 2
+size_flags_vertical = 4
+
+[node name="Background" type="Sprite2D" parent="BackgroundHolder" unique_id=947533201]
+texture = SubResource("GradientTexture2D_1s85s")
+
+[node name="Interface" type="VBoxContainer" parent="." unique_id=2045785879]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="ExitButton" type="Button" parent="Interface" unique_id=332101917]
+layout_mode = 2
+size_flags_horizontal = 8
+size_flags_vertical = 0
+text = " X "
+
+[node name="TitleLabel" type="Label" parent="Interface" unique_id=1251495087]
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 19
+theme_override_font_sizes/font_size = 128
+text = "Game
+Title"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="StartButton" type="Button" parent="Interface" unique_id=370908809]
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 6
+text = "START"
+
+[node name="AuthorLabel" type="Label" parent="Interface" unique_id=138087016]
+layout_mode = 2
+size_flags_vertical = 8
+theme_override_font_sizes/font_size = 32
+text = "Made by: B4Hive"
+horizontal_alignment = 2
+vertical_alignment = 2
+
+[connection signal="pressed" from="Interface/ExitButton" to="." method="_on_button_pressed"]
+[connection signal="pressed" from="Interface/StartButton" to="." method="_on_start_button_pressed"]

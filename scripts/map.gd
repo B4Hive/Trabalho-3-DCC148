@@ -4,7 +4,7 @@ extends GridMap
 enum mapMode {
 	OVERLAND,
 	DUNGEON
-} #TODO: i'll use this to change the map generation modes between openworld and dungeon cuz i want both
+}
 var mode:mapMode = mapMode.OVERLAND
 
 var genRange:int = 32
@@ -13,9 +13,6 @@ signal enemyDeath
 
 @onready var enemy:PackedScene = load("res://scenes/enemy.tscn")
 @onready var portal:PackedScene = load("res://portal.tscn") #TODO remember to change this when moving the scene (i won't remember... i know i won't...)
-
-func _ready() -> void:
-	pass#genFloorAround(Vector3i.ZERO)
 
 func setMapMode(newMode:mapMode)->void:
 	mode = newMode
@@ -33,10 +30,11 @@ func genFloor(center:Vector3i)->void:
 			set_cell_item(pos, floorID)
 			if randf() < 0.01:
 				genTree(pos)
-			if randf() < 0.001:
-				placeEnemy(pos)
-			if randf() < 0.0001:
-				placePortal(pos)
+			if not (pos.x > -genRange and pos.x < genRange and pos.y > -genRange and pos.y < genRange):
+				if randf() < 0.001: #TODO enemy chance based on player's score (to make it harder the longer the player stays on the game)
+					placeEnemy(pos)
+				if randf() < 0.0001: #TODO portal chance based on Player's score (to speed up the end of the game)
+					placePortal(pos)
 
 func genTree(root:Vector3i)->void:
 	var trunkID := mesh_library.find_item_by_name("TreeTrunk")
@@ -76,5 +74,5 @@ func genDungeon()->void:
 
 func _on_limit_body_entered(body: Node3D) -> void:
 	#TODO this is here for safety, to avoid endless falling
-	if body is PlayableCharacter: get_tree().quit(1)
+	if body is PlayableCharacter: body.hp = 0
 	elif body is Enemy: body.queue_free()

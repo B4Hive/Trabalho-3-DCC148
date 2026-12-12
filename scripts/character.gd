@@ -17,9 +17,11 @@ const MAX_HP = 10.0
 var hp:int
 signal death
 
-@onready var hpBar:ProgressBar = $HUD/Content/HorizontalSeparator/ControlCenter/HPBar
+@onready var deathScreen:PackedScene = load("res://death_screen.tscn")
+
+@onready var hpBar:ProgressBar = $HUD/Content/HorizontalSeparator/CenterSection/HPBar
 var score:int = 0
-@onready var scoreLabel:Label = $HUD/Content/HorizontalSeparator/ControlLeft/Control/ScoreLabel
+@onready var scoreLabel:Label = $HUD/Content/HorizontalSeparator/LeftSection/TopLeft/ScoreLabel
 @onready var exitDialog:ConfirmationDialog = $HUD/ConfirmationDialog
 
 func _ready() -> void:
@@ -93,5 +95,6 @@ func _on_confirmation_dialog_confirmed() -> void:
 	get_tree().quit() #TODO make it prettier
 
 func _on_death(_finalScore:int) -> void:
-	if _finalScore: print(_finalScore)
-	get_tree().quit() #TODO go to deathScreen
+	var scene:DeathScreen = deathScreen.instantiate()
+	scene.setResults(score, 0) #TODO amount of portals stored as well later
+	get_tree().change_scene_to_node(scene)

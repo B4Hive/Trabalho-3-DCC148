@@ -3,6 +3,7 @@
 [ext_resource type="PackedScene" uid="uid://c45j0etvmryq" path="res://assets/3DGodotRobot.glb" id="1_agfs1"]
 [ext_resource type="Script" uid="uid://bk18lukhb16ly" path="res://scripts/character.gd" id="1_rkhd4"]
 [ext_resource type="Texture2D" uid="uid://bnk28wx3ydxho" path="res://icon.svg" id="3_lrhn5"]
+[ext_resource type="Theme" uid="uid://b886mas58703s" path="res://assets/theme.tres" id="3_my7n2"]
 
 [sub_resource type="CapsuleShape3D" id="CapsuleShape3D_lrhn5"]
 radius = 0.35
@@ -23,12 +24,11 @@ sky = SubResource("Sky_my7n2")
 ambient_light_source = 1
 ambient_light_sky_contribution = 0.0
 
-[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_lrhn5"]
-bg_color = Color(0.5019608, 0, 0, 1)
+[sub_resource type="InputEventAction" id="InputEventAction_0lw5n"]
+action = &"ui_cancel"
 
-[sub_resource type="Theme" id="Theme_2cgup"]
-default_font_size = 32
-ProgressBar/styles/fill = SubResource("StyleBoxFlat_lrhn5")
+[sub_resource type="Shortcut" id="Shortcut_dp8ca"]
+events = [SubResource("InputEventAction_0lw5n")]
 
 [sub_resource type="InputEventAction" id="InputEventAction_dp8ca"]
 action = &"attack"
@@ -41,12 +41,6 @@ action = &"jump"
 
 [sub_resource type="Shortcut" id="Shortcut_0lw5n"]
 events = [SubResource("InputEventAction_2cgup")]
-
-[sub_resource type="InputEventAction" id="InputEventAction_0lw5n"]
-action = &"ui_cancel"
-
-[sub_resource type="Shortcut" id="Shortcut_dp8ca"]
-events = [SubResource("InputEventAction_0lw5n")]
 
 [node name="Character" type="CharacterBody3D" unique_id=642154870]
 script = ExtResource("1_rkhd4")
@@ -76,24 +70,7 @@ anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
-theme = SubResource("Theme_2cgup")
-
-[node name="Crosshair" type="Label" parent="HUD/Content" unique_id=179001191]
-layout_mode = 1
-anchors_preset = 8
-anchor_left = 0.5
-anchor_top = 0.5
-anchor_right = 0.5
-anchor_bottom = 0.5
-offset_left = -20.0
-offset_top = -44.0
-offset_right = 20.0
-offset_bottom = 44.0
-grow_horizontal = 2
-grow_vertical = 2
-text = "+"
-horizontal_alignment = 1
-vertical_alignment = 1
+theme = ExtResource("3_my7n2")
 
 [node name="HorizontalSeparator" type="HBoxContainer" parent="HUD/Content" unique_id=1867575895]
 layout_mode = 1
@@ -103,21 +80,22 @@ anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
 
-[node name="ControlLeft" type="VBoxContainer" parent="HUD/Content/HorizontalSeparator" unique_id=267191052]
+[node name="LeftSection" type="VBoxContainer" parent="HUD/Content/HorizontalSeparator" unique_id=267191052]
 layout_mode = 2
 size_flags_horizontal = 3
 
-[node name="Control" type="Control" parent="HUD/Content/HorizontalSeparator/ControlLeft" unique_id=1347679525]
+[node name="TopLeft" type="Control" parent="HUD/Content/HorizontalSeparator/LeftSection" unique_id=1347679525]
 layout_mode = 2
 size_flags_vertical = 3
 
-[node name="ScoreLabel" type="Label" parent="HUD/Content/HorizontalSeparator/ControlLeft/Control" unique_id=1218465383]
+[node name="ScoreLabel" type="Label" parent="HUD/Content/HorizontalSeparator/LeftSection/TopLeft" unique_id=1218465383]
 layout_mode = 0
 offset_right = 40.0
 offset_bottom = 45.0
 text = "Score: 0"
 
-[node name="VirtualJoystick" type="VirtualJoystick" parent="HUD/Content/HorizontalSeparator/ControlLeft" unique_id=1606587230]
+[node name="VirtualJoystick" type="VirtualJoystick" parent="HUD/Content/HorizontalSeparator/LeftSection" unique_id=1606587230]
+visible = false
 layout_mode = 2
 size_flags_vertical = 3
 action_left = &"left"
@@ -125,39 +103,52 @@ action_right = &"right"
 action_up = &"up"
 action_down = &"down"
 
-[node name="ControlCenter" type="Control" parent="HUD/Content/HorizontalSeparator" unique_id=67562682]
+[node name="CenterSection" type="VBoxContainer" parent="HUD/Content/HorizontalSeparator" unique_id=2029012982]
 layout_mode = 2
 size_flags_horizontal = 3
+alignment = 1
 
-[node name="HPBar" type="ProgressBar" parent="HUD/Content/HorizontalSeparator/ControlCenter" unique_id=1910949991]
-layout_mode = 1
-anchors_preset = 12
-anchor_top = 1.0
-anchor_right = 1.0
-anchor_bottom = 1.0
-offset_top = -27.0
-grow_horizontal = 2
-grow_vertical = 0
+[node name="Crosshair" type="Label" parent="HUD/Content/HorizontalSeparator/CenterSection" unique_id=179001191]
+layout_mode = 2
+size_flags_vertical = 3
+text = "+"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="HPBar" type="ProgressBar" parent="HUD/Content/HorizontalSeparator/CenterSection" unique_id=1910949991]
+layout_mode = 2
 size_flags_horizontal = 3
-size_flags_vertical = 8
+size_flags_vertical = 4
 step = 1.0
 rounded = true
 
-[node name="ControlRight" type="VBoxContainer" parent="HUD/Content/HorizontalSeparator" unique_id=355079993]
+[node name="RightSection" type="VBoxContainer" parent="HUD/Content/HorizontalSeparator" unique_id=355079993]
 layout_mode = 2
 size_flags_horizontal = 3
 
-[node name="Control" type="Control" parent="HUD/Content/HorizontalSeparator/ControlRight" unique_id=1307221529]
+[node name="TopRight" type="Control" parent="HUD/Content/HorizontalSeparator/RightSection" unique_id=1307221529]
 layout_mode = 2
 size_flags_vertical = 3
 
-[node name="Buttons" type="VBoxContainer" parent="HUD/Content/HorizontalSeparator/ControlRight" unique_id=1066771300]
+[node name="ExitButton" type="Button" parent="HUD/Content/HorizontalSeparator/RightSection/TopRight" unique_id=121941144]
+layout_mode = 1
+anchors_preset = 1
+anchor_left = 1.0
+anchor_right = 1.0
+offset_left = -81.0
+offset_bottom = 96.0
+grow_horizontal = 0
+shortcut = SubResource("Shortcut_dp8ca")
+text = " X "
+
+[node name="Buttons" type="VBoxContainer" parent="HUD/Content/HorizontalSeparator/RightSection" unique_id=1066771300]
+visible = false
 layout_mode = 2
 size_flags_horizontal = 8
 size_flags_vertical = 8
 reverse_sort = true
 
-[node name="AttackButton" type="Button" parent="HUD/Content/HorizontalSeparator/ControlRight/Buttons" unique_id=1166850245]
+[node name="AttackButton" type="Button" parent="HUD/Content/HorizontalSeparator/RightSection/Buttons" unique_id=1166850245]
 layout_mode = 2
 shortcut = SubResource("Shortcut_my7n2")
 text = "ATTACK"
@@ -165,24 +156,13 @@ icon = ExtResource("3_lrhn5")
 icon_alignment = 1
 vertical_icon_alignment = 2
 
-[node name="JumpButton" type="Button" parent="HUD/Content/HorizontalSeparator/ControlRight/Buttons" unique_id=1205223323]
+[node name="JumpButton" type="Button" parent="HUD/Content/HorizontalSeparator/RightSection/Buttons" unique_id=1205223323]
 layout_mode = 2
 shortcut = SubResource("Shortcut_0lw5n")
 text = "JUMP"
 icon = ExtResource("3_lrhn5")
 icon_alignment = 1
 vertical_icon_alignment = 2
-
-[node name="ExitButton" type="Button" parent="HUD/Content" unique_id=121941144]
-layout_mode = 1
-anchors_preset = 1
-anchor_left = 1.0
-anchor_right = 1.0
-offset_left = -8.0
-offset_bottom = 8.0
-grow_horizontal = 0
-shortcut = SubResource("Shortcut_dp8ca")
-text = " X "
 
 [node name="ConfirmationDialog" type="ConfirmationDialog" parent="HUD" unique_id=2085132489]
 initial_position = 1
