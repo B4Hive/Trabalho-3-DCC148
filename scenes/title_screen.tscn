@@ -1,7 +1,7 @@
 [gd_scene format=3 uid="uid://d0hur2vumccyp"]
 
-[ext_resource type="Theme" uid="uid://b886mas58703s" path="res://assets/theme.tres" id="1_v6p8y"]
-[ext_resource type="Script" uid="uid://bsf5tg0s3qp8l" path="res://title_screen.gd" id="2_ak2if"]
+[ext_resource type="Theme" uid="uid://b886mas58703s" path="res://assets/theme.tres" id="1_sa3yf"]
+[ext_resource type="Script" uid="uid://bsf5tg0s3qp8l" path="res://scripts/title_screen.gd" id="2_sa3yf"]
 
 [sub_resource type="Gradient" id="Gradient_1s85s"]
 colors = PackedColorArray(0, 0, 0, 1, 0.5019608, 0, 0.5019608, 1)
@@ -20,8 +20,8 @@ anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
-theme = ExtResource("1_v6p8y")
-script = ExtResource("2_ak2if")
+theme = ExtResource("1_sa3yf")
+script = ExtResource("2_sa3yf")
 
 [node name="BackgroundHolder" type="Control" parent="." unique_id=683685921]
 layout_mode = 1

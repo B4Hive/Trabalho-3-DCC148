@@ -17,7 +17,7 @@ const MAX_HP = 10.0
 var hp:int
 signal death
 
-@onready var deathScreen:PackedScene = load("res://death_screen.tscn")
+@onready var deathScreen:PackedScene = load("res://scenes/death_screen.tscn")
 
 @onready var hpBar:ProgressBar = $HUD/Content/HorizontalSeparator/CenterSection/HPBar
 var score:int = 0

@@ -11,7 +11,7 @@ config_version=5
 [application]
 
 config/name="Trabalho 3"
-run/main_scene="uid://bnkoks67y5bcn"
+run/main_scene="uid://d0hur2vumccyp"
 config/features=PackedStringArray("4.8", "Mobile")
 config/icon="res://icon.svg"
 

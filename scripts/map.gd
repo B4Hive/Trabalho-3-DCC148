@@ -12,7 +12,10 @@ var genRange:int = 32
 signal enemyDeath
 
 @onready var enemy:PackedScene = load("res://scenes/enemy.tscn")
-@onready var portal:PackedScene = load("res://portal.tscn") #TODO remember to change this when moving the scene (i won't remember... i know i won't...)
+@onready var portal:PackedScene = load("res://scenes/portal.tscn")
+
+var enemyChance:float = 0.001
+var portalChance:float = 0.0001
 
 func setMapMode(newMode:mapMode)->void:
 	mode = newMode
@@ -31,9 +34,9 @@ func genFloor(center:Vector3i)->void:
 			if randf() < 0.01:
 				genTree(pos)
 			if not (pos.x > -genRange and pos.x < genRange and pos.y > -genRange and pos.y < genRange):
-				if randf() < 0.001: #TODO enemy chance based on player's score (to make it harder the longer the player stays on the game)
+				if randf() < enemyChance:
 					placeEnemy(pos)
-				if randf() < 0.0001: #TODO portal chance based on Player's score (to speed up the end of the game)
+				if randf() < portalChance:
 					placePortal(pos)
 
 func genTree(root:Vector3i)->void:
@@ -62,6 +65,8 @@ func placeEnemy(pos:Vector3i)->void:
 	e.death.connect(_on_enemy_death)
 
 func _on_enemy_death() -> void:
+	enemyChance += 0.001
+	portalChance += 0.0001
 	enemyDeath.emit()
 
 func placePortal(pos:Vector3i)->void:
