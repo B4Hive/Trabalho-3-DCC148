@@ -73,6 +73,11 @@ func genDungeon()->void:
 	pass #TODO
 
 func _on_limit_body_entered(body: Node3D) -> void:
-	#TODO this is here for safety, to avoid endless falling
-	if body is PlayableCharacter: body.hp = 0
-	elif body is Enemy: body.queue_free()
+	if body is Enemy: body.queue_free()
+	if body is PlayableCharacter:
+		var activePortal: Portal = body.portal
+		if is_instance_valid(activePortal):
+			body.portal = null
+			activePortal.call_deferred("closePortal")
+		else:
+			get_tree().quit(1)

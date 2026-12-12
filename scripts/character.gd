@@ -22,6 +22,10 @@ signal death
 @onready var hpBar:ProgressBar = $HUD/Content/HorizontalSeparator/CenterSection/HPBar
 var score:int = 0
 @onready var scoreLabel:Label = $HUD/Content/HorizontalSeparator/LeftSection/TopLeft/ScoreLabel
+
+var portal:Portal = null
+var portalAmount:int = 0
+
 @onready var exitDialog:ConfirmationDialog = $HUD/ConfirmationDialog
 
 func _ready() -> void:
@@ -78,8 +82,14 @@ func _physics_process(delta: float) -> void:
 	move_and_slide()
 
 func setMap(newMap:Map)->void:
+	var scoreCallback := Callable(self, "addScore")
+	if map == newMap:
+		return
+	if is_instance_valid(map) and map.enemyDeath.is_connected(scoreCallback):
+		map.enemyDeath.disconnect(scoreCallback)
 	map = newMap
-	map.enemyDeath.connect(addScore)
+	if not map.enemyDeath.is_connected(scoreCallback):
+		map.enemyDeath.connect(scoreCallback)
 
 func takeDamage()->void:
 	if not (animation.is_playing() and animation.assigned_animation == "Hurt"):
@@ -96,5 +106,7 @@ func _on_confirmation_dialog_confirmed() -> void:
 
 func _on_death(_finalScore:int) -> void:
 	var scene:DeathScreen = deathScreen.instantiate()
-	scene.setResults(score, 0) #TODO amount of portals stored as well later
+	scene.setResults(score, portalAmount)
 	get_tree().change_scene_to_node(scene)
+	Input.mouse_mode = Input.MOUSE_MODE_VISIBLE
+	queue_free()
