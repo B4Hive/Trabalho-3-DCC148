@@ -2,7 +2,6 @@ class_name Enemy
 extends CharacterBody3D
 
 const SPEED = 5.0
-const JUMP_VELOCITY = 4.5
 
 @onready var animation:AnimationPlayer = $Body/AnimationPlayer
 
@@ -10,6 +9,8 @@ const JUMP_VELOCITY = 4.5
 var target:PlayableCharacter = null
 @onready var hitBox:CollisionShape3D = $HitBox/CollisionShape3D
 @onready var cooldown:Timer = $HitBox/CoolDownTimer
+
+signal death
 
 func _process(_delta: float) -> void:
 	if target != null and global_position.distance_to(target.global_position) < 1.75 and cooldown.is_stopped():
@@ -54,6 +55,7 @@ func _on_detection_range_body_exited(body: Node3D) -> void:
 	if body is PlayableCharacter: target = null
 
 func takeDamage()->void:
+	death.emit()
 	queue_free() #TODO: replace when i add HP
 
 func _on_hit_box_body_entered(body: Node3D) -> void:

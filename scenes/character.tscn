@@ -110,6 +110,12 @@ size_flags_horizontal = 3
 layout_mode = 2
 size_flags_vertical = 3
 
+[node name="ScoreLabel" type="Label" parent="HUD/Content/HorizontalSeparator/ControlLeft/Control" unique_id=1218465383]
+layout_mode = 0
+offset_right = 40.0
+offset_bottom = 45.0
+text = "Score: 0"
+
 [node name="VirtualJoystick" type="VirtualJoystick" parent="HUD/Content/HorizontalSeparator/ControlLeft" unique_id=1606587230]
 layout_mode = 2
 size_flags_vertical = 3

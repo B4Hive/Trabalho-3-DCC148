@@ -18,6 +18,8 @@ var hp:int
 signal death
 
 @onready var hpBar:ProgressBar = $HUD/Content/HorizontalSeparator/ControlCenter/HPBar
+var score:int = 0
+@onready var scoreLabel:Label = $HUD/Content/HorizontalSeparator/ControlLeft/Control/ScoreLabel
 
 func _ready() -> void:
 	hp = int(MAX_HP)
@@ -25,7 +27,7 @@ func _ready() -> void:
 
 func _process(_delta: float) -> void:
 	camera.look_at(collisionBox.global_position + Vector3.UP)
-	if not map == null: map.setCenter(global_position)
+	if not map == null: map.genFloorAround(global_position)
 	hpBar.value = hp * 100 / MAX_HP
 	if hp <= 0:
 		death.emit()
@@ -68,11 +70,16 @@ func _physics_process(delta: float) -> void:
 		if is_on_floor(): animation.play("Idle")
 	move_and_slide()
 
-func setMap(node:Map)->void:
-	map = node
+func setMap(newMap:Map)->void:
+	map = newMap
+	map.enemyDeath.connect(addScore)
 
 func takeDamage()->void:
 	if not (animation.is_playing() and animation.assigned_animation == "Hurt"):
 		animation.play("Hurt")
 		await animation.animation_finished
 		hp -= 1
+
+func addScore()->void:
+	score += 1
+	scoreLabel.text = "Score: " + str(score)
