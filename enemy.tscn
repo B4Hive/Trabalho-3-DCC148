@@ -9,6 +9,119 @@ height = 1.75
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_7xaro"]
 albedo_texture = ExtResource("1_7k104")
 
+[sub_resource type="Animation" id="Animation_iifgy"]
+resource_name = "Attack"
+length = 0.6
+step = 0.1
+tracks/0/type = "position_3d"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath(".")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = PackedFloat32Array(0, 1, 0, 0.875, 0, 0.6, 1, 0, 0.875, 0)
+tracks/1/type = "rotation_3d"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath(".")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = PackedFloat32Array(0, 1, 0, 0, 0, 1, 0.2, 1, -0.707107, 0, 0, 0.707107, 0.3, 1, -0.707107, 0, 0, 0.707107, 0.6, 1, 0, 0, 0, 1)
+tracks/2/type = "scale_3d"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath(".")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = PackedFloat32Array(0, 1, 1, 1, 1, 0.2, 1, 1, 0.571, 1, 0.3, 1, 1, 2, 1, 0.6, 1, 1, 1, 1)
+
+[sub_resource type="Animation" id="Animation_4gyqm"]
+resource_name = "Idle"
+length = 2.0
+loop_mode = 1
+step = 0.1
+tracks/0/type = "position_3d"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath(".")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = PackedFloat32Array(0.5, 1, 0, 0.875, 0, 1, 1, 0, 0.583, 0, 1.5, 1, 0, 0.875, 0)
+tracks/1/type = "rotation_3d"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath(".")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = PackedFloat32Array(0, 1, 0, 0, 0, 1, 2, 1, 0, 0, 0, 1)
+tracks/2/type = "scale_3d"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath(".")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = PackedFloat32Array(0.5, 1, 1, 1, 1, 1, 1, 1, 0.667, 1, 1.5, 1, 1, 1, 1)
+
+[sub_resource type="Animation" id="Animation_qi2p4"]
+resource_name = "Idle"
+length = 0.001
+tracks/0/type = "position_3d"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath(".")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = PackedFloat32Array(0, 1, 0, 0.875, 0)
+tracks/1/type = "rotation_3d"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath(".")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = PackedFloat32Array(0, 1, 0, 0, 0, 1)
+tracks/2/type = "scale_3d"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath(".")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = PackedFloat32Array(0, 1, 1, 1, 1)
+
+[sub_resource type="Animation" id="Animation_epg4t"]
+resource_name = "Run"
+length = 0.9
+loop_mode = 1
+step = 0.1
+tracks/0/type = "position_3d"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath(".")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = PackedFloat32Array(0, 1, 0, 0.875, 0, 0.4, 1, 0, 1.166, 0, 0.8, 1, 0, 0.875, 0)
+tracks/1/type = "rotation_3d"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath(".")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = PackedFloat32Array(0, 1, 0, 0, 0, 1, 0.2, 1, 0.258819, 0, 0, 0.965926, 0.4, 1, 0, 0, 0, 1, 0.6, 1, -0.258819, 0, 0, 0.965926, 0.8, 1, 0, 0, 0, 1)
+tracks/2/type = "scale_3d"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath(".")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = PackedFloat32Array(0, 1, 1, 1, 1, 0.4, 1, 1, 0.667, 1, 0.8, 1, 1, 1, 1)
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_iifgy"]
+_data = {
+&"Attack": SubResource("Animation_iifgy"),
+&"Idle": SubResource("Animation_4gyqm"),
+&"RESET": SubResource("Animation_qi2p4"),
+&"Run": SubResource("Animation_epg4t")
+}
+
 [sub_resource type="CapsuleShape3D" id="CapsuleShape3D_a85iw"]
 height = 1.75
 
@@ -18,10 +131,13 @@ radius = 16.0
 [node name="Enemy" type="CharacterBody3D" unique_id=1101884118]
 script = ExtResource("1_4gyqm")
 
-[node name="MeshInstance3D" type="MeshInstance3D" parent="." unique_id=1821039103]
+[node name="Body" type="MeshInstance3D" parent="." unique_id=1821039103]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.875, 0)
 mesh = SubResource("CapsuleMesh_qxf0c")
 surface_material_override/0 = SubResource("StandardMaterial3D_7xaro")
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="Body" unique_id=915646046]
+libraries/ = SubResource("AnimationLibrary_iifgy")
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=413980328]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.875, 0)
