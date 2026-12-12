@@ -14,6 +14,9 @@ func _on_body_entered(body: Node3D) -> void:
 		var dungeon:Map = map.instantiate()
 		dungeon.setMapMode(Map.mapMode.DUNGEON)
 		dungeon.genFloorAround(Vector3i.ZERO)
+		call_deferred("changeScene", dungeon)
 		character.reparent(dungeon, false)
 		character.global_position = Vector3i.ZERO + Vector3i.UP
-		get_tree().change_scene_to_node(dungeon)
+
+func changeScene(scene:Node)->void:
+	get_tree().change_scene_to_node(scene)

@@ -72,4 +72,9 @@ func placePortal(pos:Vector3i)->void:
 	p.global_position = pos + (Vector3i.UP * 2)
 
 func genDungeon()->void:
-	pass
+	pass #TODO
+
+func _on_limit_body_entered(body: Node3D) -> void:
+	#TODO this is here for safety, to avoid endless falling
+	if body is PlayableCharacter: get_tree().quit(1)
+	elif body is Enemy: body.queue_free()

@@ -183,3 +183,10 @@ offset_bottom = 8.0
 grow_horizontal = 0
 shortcut = SubResource("Shortcut_dp8ca")
 text = " X "
+
+[node name="ConfirmationDialog" type="ConfirmationDialog" parent="HUD" unique_id=2085132489]
+initial_position = 1
+dialog_text = "Exit?"
+
+[connection signal="death" from="." to="." method="_on_death"]
+[connection signal="confirmed" from="HUD/ConfirmationDialog" to="." method="_on_confirmation_dialog_confirmed"]

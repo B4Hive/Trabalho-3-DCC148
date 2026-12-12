@@ -90,6 +90,8 @@ item/4/name = "Bush"
 item/4/mesh = SubResource("SphereMesh_u4say")
 metadata/_editor_source_scene = "res://test.tscn"
 
+[sub_resource type="WorldBoundaryShape3D" id="WorldBoundaryShape3D_lrhn5"]
+
 [node name="GridMap" type="GridMap" unique_id=1399406283]
 mesh_library = SubResource("MeshLibrary_jlwlb")
 cell_size = Vector3(1, 1, 1)
@@ -100,3 +102,11 @@ metadata/_editor_floor_ = Vector3(0, 0, 0)
 [node name="DirectionalLight3D" type="DirectionalLight3D" parent="." unique_id=382155705]
 transform = Transform3D(1, 0, 0, 0, 0.7071068, 0.7071068, 0, -0.7071068, 0.7071068, 0, 100, 0)
 light_energy = 0.5
+
+[node name="Limit" type="Area3D" parent="." unique_id=709622175]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -10, 0)
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Limit" unique_id=167974238]
+shape = SubResource("WorldBoundaryShape3D_lrhn5")
+
+[connection signal="body_entered" from="Limit" to="." method="_on_limit_body_entered"]

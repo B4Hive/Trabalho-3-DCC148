@@ -6,7 +6,7 @@ const JUMP_VELOCITY = 5
 
 @onready var animation:AnimationPlayer = $"3DGodotRobot/AnimationPlayer"
 
-const CAMERA_SPEED = 0.5
+const CAMERA_SPEED = 0.25
 @onready var camera:Camera3D = $Camera3D
 var map:Map
 
@@ -20,17 +20,22 @@ signal death
 @onready var hpBar:ProgressBar = $HUD/Content/HorizontalSeparator/ControlCenter/HPBar
 var score:int = 0
 @onready var scoreLabel:Label = $HUD/Content/HorizontalSeparator/ControlLeft/Control/ScoreLabel
+@onready var exitDialog:ConfirmationDialog = $HUD/ConfirmationDialog
 
 func _ready() -> void:
 	hp = int(MAX_HP)
 	setMap($"..") #TODO: remove this from here and add to the level
 
 func _process(_delta: float) -> void:
+	if Input.is_action_just_pressed("ui_cancel"):
+		exitDialog.show()
+	if exitDialog.visible: Input.mouse_mode = Input.MOUSE_MODE_VISIBLE
+	else: Input.mouse_mode = Input.MOUSE_MODE_CAPTURED
 	camera.look_at(collisionBox.global_position + Vector3.UP)
 	if not map == null: map.genFloorAround(global_position)
 	hpBar.value = hp * 100 / MAX_HP
 	if hp <= 0:
-		death.emit()
+		death.emit(score)
 
 func _input(event: InputEvent) -> void:
 	if event is InputEventMouseMotion:
@@ -83,3 +88,10 @@ func takeDamage()->void:
 func addScore()->void:
 	score += 1
 	scoreLabel.text = "Score: " + str(score)
+
+func _on_confirmation_dialog_confirmed() -> void:
+	get_tree().quit() #TODO make it prettier
+
+func _on_death(_finalScore:int) -> void:
+	if _finalScore: print(_finalScore)
+	get_tree().quit() #TODO go to deathScreen
