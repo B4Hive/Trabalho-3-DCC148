@@ -13,12 +13,22 @@ var map:Map
 @onready var collisionBox:CollisionShape3D = $CollisionShape3D
 @onready var projectile:PackedScene = load("res://scenes/projectile.tscn")
 
+const MAX_HP = 10.0
+var hp:int
+signal death
+
+@onready var hpBar:ProgressBar = $HUD/Content/HorizontalSeparator/ControlCenter/HPBar
+
 func _ready() -> void:
+	hp = int(MAX_HP)
 	setMap($"../GridMap") #TODO: remove this from here and add to the level
 
 func _process(_delta: float) -> void:
 	camera.look_at(collisionBox.global_position + Vector3.UP)
 	if not map == null: map.setCenter(global_position)
+	hpBar.value = hp * 100 / MAX_HP
+	if hp <= 0:
+		death.emit()
 
 func _input(event: InputEvent) -> void:
 	if event is InputEventMouseMotion:
@@ -60,3 +70,9 @@ func _physics_process(delta: float) -> void:
 
 func setMap(node:Map)->void:
 	map = node
+
+func takeDamage()->void:
+	if not (animation.is_playing() and animation.assigned_animation == "Hurt"):
+		animation.play("Hurt")
+		await animation.animation_finished
+		hp -= 1

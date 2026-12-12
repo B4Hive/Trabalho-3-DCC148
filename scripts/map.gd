@@ -36,7 +36,6 @@ func genFloor(center:Vector3i)->void:
 				add_child(e)
 				e.global_position = pos + Vector3i.UP
 
-
 func genTree(root:Vector3i)->void:
 	var trunkID := mesh_library.find_item_by_name("TreeTrunk")
 	var tipID := mesh_library.find_item_by_name("TreeTip")

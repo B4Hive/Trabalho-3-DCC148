@@ -57,4 +57,4 @@ func takeDamage()->void:
 	queue_free() #TODO: replace when i add HP
 
 func _on_hit_box_body_entered(body: Node3D) -> void:
-	if body is PlayableCharacter: print(body)
+	if body is PlayableCharacter: body.takeDamage()

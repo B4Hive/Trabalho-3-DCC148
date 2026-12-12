@@ -22,8 +22,12 @@ background_mode = 2
 sky = SubResource("Sky_my7n2")
 ambient_light_source = 1
 
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_lrhn5"]
+bg_color = Color(0.5019608, 0, 0, 1)
+
 [sub_resource type="Theme" id="Theme_2cgup"]
 default_font_size = 32
+ProgressBar/styles/fill = SubResource("StyleBoxFlat_lrhn5")
 
 [sub_resource type="InputEventAction" id="InputEventAction_dp8ca"]
 action = &"attack"
@@ -129,6 +133,8 @@ grow_horizontal = 2
 grow_vertical = 0
 size_flags_horizontal = 3
 size_flags_vertical = 8
+step = 1.0
+rounded = true
 
 [node name="ControlRight" type="VBoxContainer" parent="HUD/Content/HorizontalSeparator" unique_id=355079993]
 layout_mode = 2

@@ -20,3 +20,4 @@ top_level = true
 mesh_library = ExtResource("4_1bvp3")
 
 [connection signal="confirmed" from="ConfirmationDialog" to="." method="_on_confirmation_dialog_confirmed"]
+[connection signal="death" from="Character" to="." method="_on_character_death"]
