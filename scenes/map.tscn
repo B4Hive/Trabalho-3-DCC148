@@ -88,13 +88,14 @@ item/3/name = "TreeBranch"
 item/3/mesh = SubResource("QuadMesh_semls")
 item/4/name = "Bush"
 item/4/mesh = SubResource("SphereMesh_u4say")
+metadata/_editor_source_scene = "res://test.tscn"
 
 [node name="GridMap" type="GridMap" unique_id=1399406283]
 mesh_library = SubResource("MeshLibrary_jlwlb")
 cell_size = Vector3(1, 1, 1)
 bake_navigation = true
 script = ExtResource("1_4xfga")
-metadata/_editor_floor_ = Vector3(0, 7, 0)
+metadata/_editor_floor_ = Vector3(0, 0, 0)
 
 [node name="DirectionalLight3D" type="DirectionalLight3D" parent="." unique_id=382155705]
 transform = Transform3D(1, 0, 0, 0, 0.7071068, 0.7071068, 0, -0.7071068, 0.7071068, 0, 100, 0)

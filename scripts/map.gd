@@ -11,7 +11,8 @@ var genRange:int = 32
 
 signal enemyDeath
 
-@onready var enemy:PackedScene = load("res://enemy.tscn")
+@onready var enemy:PackedScene = load("res://scenes/enemy.tscn")
+@onready var portal:PackedScene = load("res://portal.tscn") #TODO remember to change this when moving the scene (i won't remember... i know i won't...)
 
 func _ready() -> void:
 	pass#genFloorAround(Vector3i.ZERO)
@@ -33,6 +34,8 @@ func genFloor(center:Vector3i)->void:
 				genTree(pos)
 			if randf() < 0.001:
 				placeEnemy(pos)
+			if randf() < 0.0001:
+				placePortal(pos)
 
 func genTree(root:Vector3i)->void:
 	var trunkID := mesh_library.find_item_by_name("TreeTrunk")
@@ -61,3 +64,11 @@ func placeEnemy(pos:Vector3i)->void:
 
 func _on_enemy_death() -> void:
 	enemyDeath.emit()
+
+func placePortal(pos:Vector3i)->void:
+	var p:Portal = portal.instantiate()
+	add_child(p)
+	p.global_position = pos + (Vector3i.UP * 2)
+
+func generateDungeon()->void:
+	pass
