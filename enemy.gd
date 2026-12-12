@@ -16,7 +16,6 @@ func _physics_process(delta: float) -> void:
 	if target == null: return
 	navigation.target_position = target.global_position
 	var direction := global_position.direction_to(navigation.get_next_path_position())
-	
 	if direction:
 		velocity.x = direction.x * SPEED
 		velocity.z = direction.z * SPEED
@@ -30,3 +29,6 @@ func _on_detection_range_body_entered(body: Node3D) -> void:
 
 func _on_detection_range_body_exited(body: Node3D) -> void:
 	if body is PlayableCharacter: target = null
+
+func takeDamage()->void:
+	queue_free() #TODO: replace when i add HP
