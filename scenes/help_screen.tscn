@@ -1,0 +1,108 @@
+[gd_scene format=3 uid="uid://dtqgichyb3iwr"]
+
+[ext_resource type="Theme" uid="uid://b886mas58703s" path="res://assets/theme.tres" id="1_akvjw"]
+[ext_resource type="Script" uid="uid://d1tclqtt077q1" path="res://scripts/help_screen.gd" id="2_akvjw"]
+
+[sub_resource type="PlaceholderTexture2D" id="PlaceholderTexture2D_he7ji"]
+size = Vector2(1280, 720)
+
+[node name="HelpScreen" type="Control" unique_id=875555870]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme = ExtResource("1_akvjw")
+script = ExtResource("2_akvjw")
+
+[node name="ImageHolder" type="Control" parent="." unique_id=1264736147]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Sprite2D" type="Sprite2D" parent="ImageHolder" unique_id=746967814]
+modulate = Color(0, 0, 0, 1)
+texture = SubResource("PlaceholderTexture2D_he7ji")
+
+[node name="Interface" type="VBoxContainer" parent="." unique_id=1306964024]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="TitleLabel" type="Label" parent="Interface" unique_id=1684204298]
+layout_mode = 2
+size_flags_horizontal = 17
+size_flags_vertical = 0
+text = "
+Controls:"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="ControlsLabel" type="Label" parent="Interface" unique_id=1872180971]
+layout_mode = 2
+size_flags_horizontal = 17
+size_flags_vertical = 19
+theme_override_font_sizes/font_size = 48
+text = "W, A, S, D: Movement
+Mouse-Movement: Look around
+E or Mouse-Left-Button: Attack
+Space: Jump
+
+Press Enter"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Interface2" type="VBoxContainer" parent="." unique_id=1308657539]
+visible = false
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="TitleLabel" type="Label" parent="Interface2" unique_id=674644663]
+layout_mode = 2
+size_flags_horizontal = 17
+text = "
+Objective:"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="ObjectiveLabel" type="Label" parent="Interface2" unique_id=261846648]
+custom_maximum_size = Vector2(1280, 720)
+layout_mode = 2
+size_flags_horizontal = 17
+size_flags_vertical = 3
+theme_override_font_sizes/font_size = 48
+text = "Find as many portals as possible and close them by defeating the enemies inside.
+Portals look like purple floating balls spread across the map.
+Killing enemies outside of the portals also grants points.
+
+Press Enter"
+horizontal_alignment = 1
+vertical_alignment = 1
+autowrap_mode = 2
+
+[node name="ExitButton" type="Button" parent="." unique_id=144795252]
+layout_mode = 1
+anchors_preset = 1
+anchor_left = 1.0
+anchor_right = 1.0
+offset_left = -123.0
+offset_bottom = 82.0
+grow_horizontal = 0
+size_flags_horizontal = 8
+size_flags_vertical = 0
+text = " X "
+
+[connection signal="pressed" from="ExitButton" to="." method="_on_exit_button_pressed"]

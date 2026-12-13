@@ -51,6 +51,12 @@ size_flags_horizontal = 8
 size_flags_vertical = 0
 text = " X "
 
+[node name="HelpButton" type="Button" parent="Interface" unique_id=1329221810]
+layout_mode = 2
+size_flags_horizontal = 8
+size_flags_vertical = 0
+text = " ? "
+
 [node name="TitleLabel" type="Label" parent="Interface" unique_id=1251495087]
 layout_mode = 2
 size_flags_horizontal = 4
@@ -77,4 +83,5 @@ vertical_alignment = 2
 
 [connection signal="pressed" from="Interface/ExitButton" to="." method="_on_button_pressed"]
 [connection signal="pressed" from="Interface/ExitButton" to="." method="_on_exit_button_pressed"]
+[connection signal="pressed" from="Interface/HelpButton" to="." method="_on_help_button_pressed"]
 [connection signal="pressed" from="Interface/StartButton" to="." method="_on_start_button_pressed"]
