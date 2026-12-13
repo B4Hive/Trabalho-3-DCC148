@@ -1,6 +1,10 @@
 class_name DeathScreen
 extends Control
 
+func _process(_delta: float) -> void:
+	if Input.is_action_just_pressed("ui_cancel"):
+		_on_menu_button_pressed()
+
 func _on_exit_button_pressed() -> void:
 	get_tree().quit()
 
