@@ -38,7 +38,7 @@ func enterDungeon(body: PlayableCharacter) -> void:
 	character.setMap(dungeon)
 	character.portal = self
 	dungeon.setMapMode(Map.mapMode.DUNGEON)
-	dungeon.genFloorAround(Vector3i.ZERO)
+	dungeon.genLevel()
 	character.global_position = Vector3i.ZERO + Vector3i(0, 2, 0)
 
 func closePortal()->void:

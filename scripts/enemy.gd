@@ -31,6 +31,13 @@ func _physics_process(delta: float) -> void:
 	if animation.is_playing() and animation.assigned_animation == "Attack": return
 	if not target == null:
 		navigation.target_position = target.global_position
+	elif randf() < 0.001:
+		@warning_ignore("narrowing_conversion")
+		var rx := randi_range(global_position.x-8, global_position.x+8)
+		@warning_ignore("narrowing_conversion")
+		var ry := randi_range(global_position.y-8, global_position.y+8)
+		var randPos := Vector3i(rx, 1, ry)
+		navigation.target_position = randPos
 	var direction := global_position.direction_to(navigation.get_next_path_position())
 
 	# This part isn't mine... sadly
@@ -55,7 +62,7 @@ func _on_detection_range_body_exited(body: Node3D) -> void:
 	if body is PlayableCharacter: target = null
 
 func takeDamage()->void:
-	death.emit()
+	death.emit(self)
 	queue_free() #TODO: replace when i add HP
 
 func _on_hit_box_body_entered(body: Node3D) -> void:

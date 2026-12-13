@@ -72,6 +72,50 @@ material = SubResource("StandardMaterial3D_wmuku")
 radius = 2.0
 height = 2.0
 
+[sub_resource type="Gradient" id="Gradient_paxxb"]
+
+[sub_resource type="GradientTexture2D" id="GradientTexture2D_gldc4"]
+gradient = SubResource("Gradient_paxxb")
+fill_to = Vector2(1, 1)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_mgrm8"]
+albedo_texture = SubResource("GradientTexture2D_gldc4")
+
+[sub_resource type="BoxMesh" id="BoxMesh_s4lrb"]
+material = SubResource("StandardMaterial3D_mgrm8")
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_paxxb"]
+
+[sub_resource type="Gradient" id="Gradient_ni7ui"]
+
+[sub_resource type="GradientTexture2D" id="GradientTexture2D_urw11"]
+gradient = SubResource("Gradient_ni7ui")
+fill_to = Vector2(1, 1)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_gldc4"]
+albedo_color = Color(0.5019608, 0.5019608, 0.5019608, 1)
+albedo_texture = SubResource("GradientTexture2D_urw11")
+
+[sub_resource type="BoxMesh" id="BoxMesh_2klcf"]
+material = SubResource("StandardMaterial3D_gldc4")
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_gldc4"]
+
+[sub_resource type="Gradient" id="Gradient_fmbwf"]
+
+[sub_resource type="GradientTexture2D" id="GradientTexture2D_2klcf"]
+gradient = SubResource("Gradient_fmbwf")
+fill_to = Vector2(1, 1)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_0cso3"]
+albedo_color = Color(0.5019608, 0.2509804, 0, 1)
+albedo_texture = SubResource("GradientTexture2D_2klcf")
+
+[sub_resource type="BoxMesh" id="BoxMesh_gldc4"]
+material = SubResource("StandardMaterial3D_0cso3")
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_fmbwf"]
+
 [resource]
 item/0/name = "Floor"
 item/0/mesh = SubResource("BoxMesh_sxjfa")
@@ -87,3 +131,14 @@ item/3/name = "TreeBranch"
 item/3/mesh = SubResource("QuadMesh_semls")
 item/4/name = "Bush"
 item/4/mesh = SubResource("SphereMesh_u4say")
+item/5/name = "DungeonFloor"
+item/5/mesh = SubResource("BoxMesh_s4lrb")
+item/5/shapes = [SubResource("BoxShape3D_paxxb"), Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0)]
+item/5/navigation_mesh = ExtResource("1_fmbwf")
+item/6/name = "DungeonWall"
+item/6/mesh = SubResource("BoxMesh_2klcf")
+item/6/shapes = [SubResource("BoxShape3D_gldc4"), Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0)]
+item/7/name = "TreeRoot"
+item/7/mesh = SubResource("BoxMesh_gldc4")
+item/7/shapes = [SubResource("BoxShape3D_fmbwf"), Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0)]
+metadata/_editor_source_scene = "res://test.tscn"

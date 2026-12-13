@@ -38,7 +38,7 @@ func _process(_delta: float) -> void:
 	if exitDialog.visible: Input.mouse_mode = Input.MOUSE_MODE_VISIBLE
 	else: Input.mouse_mode = Input.MOUSE_MODE_CAPTURED
 	camera.look_at(collisionBox.global_position + Vector3.UP)
-	if not map == null: map.genFloorAround(global_position)
+	if not map == null: map.genLevel(global_position)
 	hpBar.value = hp * 100 / MAX_HP
 	if hp <= 0:
 		death.emit(score)
@@ -102,9 +102,9 @@ func addScore()->void:
 	scoreLabel.text = "Score: " + str(score)
 
 func _on_confirmation_dialog_confirmed() -> void:
-	get_tree().quit() #TODO make it prettier
+	death.emit()
 
-func _on_death(_finalScore:int) -> void:
+func _on_death() -> void:
 	var scene:DeathScreen = deathScreen.instantiate()
 	scene.setResults(score, portalAmount)
 	get_tree().change_scene_to_node(scene)
