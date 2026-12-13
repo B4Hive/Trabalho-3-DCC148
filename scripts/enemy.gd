@@ -31,6 +31,7 @@ func _physics_process(delta: float) -> void:
 	if animation.is_playing() and animation.assigned_animation == "Attack": return
 	if not target == null:
 		navigation.target_position = target.global_position
+		#TODO: FIX: if multiple enemies target the player at the same time the performance drops a lot
 	elif randf() < 0.001:
 		@warning_ignore("narrowing_conversion")
 		var rx := randi_range(global_position.x-8, global_position.x+8)

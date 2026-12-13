@@ -30,7 +30,7 @@ var portalAmount:int = 0
 
 func _ready() -> void:
 	hp = int(MAX_HP)
-	setMap($"..") #TODO: remove this from here and add to the level
+	setMap($"..")
 
 func _process(_delta: float) -> void:
 	if Input.is_action_just_pressed("ui_cancel"):
@@ -41,7 +41,7 @@ func _process(_delta: float) -> void:
 	if not map == null: map.genLevel(global_position)
 	hpBar.value = hp * 100 / MAX_HP
 	if hp <= 0:
-		death.emit(score)
+		death.emit()
 
 func _input(event: InputEvent) -> void:
 	if event is InputEventMouseMotion:
@@ -61,7 +61,6 @@ func _physics_process(delta: float) -> void:
 	if animation.is_playing() and animation.assigned_animation == "Hurt": return
 	elif Input.is_action_just_pressed("attack") and not (animation.is_playing() and animation.assigned_animation == "Attack1"):
 		animation.play("Attack1")
-		#TODO: attack handling here is bugging
 		var p:Projectile = projectile.instantiate()
 		get_tree().current_scene.add_child(p)
 		p.global_position = global_position -global_transform.basis.z + Vector3.UP

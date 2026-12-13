@@ -1,5 +1,6 @@
 [gd_resource type="NavigationMesh" format=3 uid="uid://boa2o0j8yrplc"]
 
 [resource]
-vertices = PackedVector3Array(-0.5, 1, -0.5, -0.5, 1, 0.5, 0.5, 1, 0.5, 0.5, 1, -0.5)
+vertices = PackedVector3Array(-0.495, 0.755, -0.495, -0.495, 0.755, 0.505, 0.505, 0.755, 0.505, 0.505, 0.755, -0.495)
 polygons = [PackedInt32Array(3, 2, 0), PackedInt32Array(0, 2, 1)]
+agent_radius = 0.0

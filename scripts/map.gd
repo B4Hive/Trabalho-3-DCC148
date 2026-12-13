@@ -124,7 +124,6 @@ func eraseDungeon()->void:
 			await get_tree().create_timer(0.01).timeout
 
 func genWalls(begin:Vector3i, end:Vector3i)->void:
-	#TODO: fix issue where wall generates where a door exists, blocking parts of the map
 	const minDist := 2
 	var wallID := mesh_library.find_item_by_name("DungeonWall")
 	var newBorder1:Vector3i
@@ -133,10 +132,10 @@ func genWalls(begin:Vector3i, end:Vector3i)->void:
 	if randf() < 0.5:
 		var cutX := randi_range(begin.x, end.x-1)
 		if cutX - begin.x < 1+(minDist*2) or end.x - cutX < 1+(minDist*2): return
-		var door := randi_range(begin.z+1, end.z-2)
+		var door := randi_range(begin.z+2, end.z-3)
 		for z in range(begin.z, end.z): for y in range(8):
 			var pos := Vector3i(cutX, y, z)
-			if z == door and y <= 2: continue
+			if z >= door-1 and z <= door+1: continue
 			if get_cell_item(pos) == INVALID_CELL_ITEM:
 				set_cell_item(pos, wallID)
 		newBorder1 = Vector3i(cutX, 0, end.z)
@@ -147,7 +146,7 @@ func genWalls(begin:Vector3i, end:Vector3i)->void:
 		var door := randi_range(begin.x+1, end.x-2)
 		for x in range(begin.x, end.x): for y in range(8):
 			var pos := Vector3i(x, y, cutZ)
-			if x == door and y <= 2: continue
+			if x >= door-1 and x <= door+1: continue
 			if get_cell_item(pos) == INVALID_CELL_ITEM:
 				set_cell_item(pos, wallID)
 		newBorder1 = Vector3i(end.x, 0, cutZ)

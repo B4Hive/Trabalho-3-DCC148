@@ -12,7 +12,7 @@ height = 1.75
 [sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_0lw5n"]
 sky_top_color = Color(0, 0, 0, 1)
 sky_horizon_color = Color(0, 0, 0.5019608, 1)
-ground_bottom_color = Color(0, 0, 1, 1)
+ground_bottom_color = Color(0, 0, 0, 1)
 ground_horizon_color = Color(0, 0, 0.5019608, 1)
 
 [sub_resource type="Sky" id="Sky_my7n2"]
@@ -21,7 +21,7 @@ sky_material = SubResource("ProceduralSkyMaterial_0lw5n")
 [sub_resource type="Environment" id="Environment_rkhd4"]
 background_mode = 2
 sky = SubResource("Sky_my7n2")
-ambient_light_source = 1
+ambient_light_color = Color(0.2509804, 0.2509804, 0.2509804, 1)
 ambient_light_sky_contribution = 0.0
 
 [sub_resource type="InputEventAction" id="InputEventAction_0lw5n"]

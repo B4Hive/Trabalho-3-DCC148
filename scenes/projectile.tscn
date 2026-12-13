@@ -2,12 +2,24 @@
 
 [ext_resource type="Script" uid="uid://b682jxlta1yik" path="res://scripts/projectile.gd" id="1_a85iw"]
 
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_q3m7n"]
+albedo_color = Color(1, 0, 0, 1)
+
 [sub_resource type="SphereMesh" id="SphereMesh_guifb"]
+material = SubResource("StandardMaterial3D_q3m7n")
 radius = 0.1
 height = 0.2
 
 [sub_resource type="SphereShape3D" id="SphereShape3D_4xfga"]
 radius = 0.15
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_6q2a6"]
+albedo_color = Color(1, 0, 0, 1)
+
+[sub_resource type="SphereMesh" id="SphereMesh_1ffj6"]
+material = SubResource("StandardMaterial3D_6q2a6")
+radius = 0.1
+height = 0.2
 
 [node name="Projectile" type="Area3D" unique_id=1134151038]
 script = ExtResource("1_a85iw")
@@ -22,6 +34,23 @@ shape = SubResource("SphereShape3D_4xfga")
 wait_time = 2.0
 one_shot = true
 autostart = true
+
+[node name="CPUParticles3D" type="CPUParticles3D" parent="." unique_id=726861596]
+amount = 16
+lifetime = 0.5
+randomness = 1.0
+lifetime_randomness = 1.0
+mesh = SubResource("SphereMesh_1ffj6")
+direction = Vector3(0, 0, 1)
+spread = 180.0
+gravity = Vector3(0, 1, 0)
+initial_velocity_min = 1.0
+initial_velocity_max = 4.0
+damping_max = 5.0
+scale_amount_min = 0.1
+
+[node name="OmniLight3D" type="OmniLight3D" parent="." unique_id=595294067]
+light_color = Color(1, 0, 0, 1)
 
 [connection signal="body_entered" from="." to="." method="_on_body_entered"]
 [connection signal="timeout" from="Timer" to="." method="_on_timer_timeout"]

@@ -12,6 +12,12 @@ material = SubResource("StandardMaterial3D_6r214")
 radius = 0.1
 height = 0.2
 
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_jr6l0"]
+albedo_color = Color(0.5019608, 0, 0.5019608, 1)
+
+[sub_resource type="SphereMesh" id="SphereMesh_v0xau"]
+material = SubResource("StandardMaterial3D_jr6l0")
+
 [node name="Portal" type="Area3D" unique_id=239215000]
 script = ExtResource("1_v0xau")
 
@@ -20,6 +26,7 @@ shape = SubResource("SphereShape3D_ef3v5")
 
 [node name="CPUParticles3D" type="CPUParticles3D" parent="." unique_id=1908339990]
 amount = 128
+lifetime = 2.0
 randomness = 1.0
 lifetime_randomness = 0.5
 mesh = SubResource("SphereMesh_0r486")
@@ -33,5 +40,9 @@ scale_amount_min = 0.1
 
 [node name="OmniLight3D" type="OmniLight3D" parent="." unique_id=704764893]
 light_color = Color(0.5019608, 0, 0.5019608, 1)
+omni_range = 4096.0
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="." unique_id=666883203]
+mesh = SubResource("SphereMesh_v0xau")
 
 [connection signal="body_entered" from="." to="." method="_on_body_entered"]
