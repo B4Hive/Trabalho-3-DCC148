@@ -124,6 +124,7 @@ func eraseDungeon()->void:
 			await get_tree().create_timer(0.01).timeout
 
 func genWalls(begin:Vector3i, end:Vector3i)->void:
+	#TODO: fix issue where wall generates where a door exists, blocking parts of the map 
 	const minDist := 2
 	var wallID := mesh_library.find_item_by_name("DungeonWall")
 	var newBorder1:Vector3i
