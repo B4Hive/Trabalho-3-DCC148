@@ -31,6 +31,7 @@ modulate = Color(0, 0, 0, 1)
 texture = SubResource("PlaceholderTexture2D_he7ji")
 
 [node name="Interface" type="VBoxContainer" parent="." unique_id=1306964024]
+visible = false
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
@@ -62,7 +63,6 @@ horizontal_alignment = 1
 vertical_alignment = 1
 
 [node name="Interface2" type="VBoxContainer" parent="." unique_id=1308657539]
-visible = false
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
@@ -84,9 +84,10 @@ layout_mode = 2
 size_flags_horizontal = 17
 size_flags_vertical = 3
 theme_override_font_sizes/font_size = 48
-text = "Find as many portals as possible and close them by defeating the enemies inside.
-Portals look like purple floating balls spread across the map.
-Killing enemies outside of the portals also grants points.
+text = "Find and defeat as many enemies as possible.
+
+There are Portals scattered across the map.
+They look like purple floating balls that will teleport you to a dungeon and, after defeating the enemies inside, reward 10 extra points.
 
 Press Enter"
 horizontal_alignment = 1

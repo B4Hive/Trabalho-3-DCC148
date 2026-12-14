@@ -35,7 +35,7 @@ func _ready() -> void:
 	setMap($"..")
 
 func _process(_delta: float) -> void:
-	if not endless and portalAmount >= 10: death.emit()
+	if not endless and score >= 50: death.emit()
 	if Input.is_action_just_pressed("ui_cancel"):
 		exitDialog.show()
 	if exitDialog.visible: Input.mouse_mode = Input.MOUSE_MODE_VISIBLE
