@@ -2,12 +2,10 @@
 
 [ext_resource type="PackedScene" uid="uid://xt7g6i6eewqe" path="res://scenes/map.tscn" id="1_0xm2m"]
 [ext_resource type="PackedScene" uid="uid://byqnreo7dnnpr" path="res://scenes/character.tscn" id="2_h2yge"]
-[ext_resource type="MeshLibrary" uid="uid://bwuu2kmt7n7n" path="res://assets/mesh_library.tres" id="4_1bvp3"]
 
 [node name="main" type="Node3D" unique_id=983088218]
 
 [node name="GridMap" parent="." unique_id=1399406283 instance=ExtResource("1_0xm2m")]
-mesh_library = ExtResource("4_1bvp3")
 
 [node name="Character" parent="GridMap" unique_id=642154870 instance=ExtResource("2_h2yge")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2, 0)

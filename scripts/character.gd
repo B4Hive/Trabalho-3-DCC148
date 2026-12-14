@@ -25,6 +25,7 @@ var score:int = 0
 
 var portal:Portal = null
 var portalAmount:int = 0
+var endless:bool = false
 
 @onready var exitDialog:ConfirmationDialog = $HUD/ConfirmationDialog
 
@@ -33,6 +34,7 @@ func _ready() -> void:
 	setMap($"..")
 
 func _process(_delta: float) -> void:
+	if not endless and portalAmount >= 10: death.emit()
 	if Input.is_action_just_pressed("ui_cancel"):
 		exitDialog.show()
 	if exitDialog.visible: Input.mouse_mode = Input.MOUSE_MODE_VISIBLE
