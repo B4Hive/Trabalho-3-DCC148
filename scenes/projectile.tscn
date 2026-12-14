@@ -36,8 +36,7 @@ one_shot = true
 autostart = true
 
 [node name="CPUParticles3D" type="CPUParticles3D" parent="." unique_id=726861596]
-amount = 16
-lifetime = 0.5
+amount = 32
 randomness = 1.0
 lifetime_randomness = 1.0
 mesh = SubResource("SphereMesh_1ffj6")

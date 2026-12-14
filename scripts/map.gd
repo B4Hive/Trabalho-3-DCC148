@@ -113,7 +113,6 @@ func genDungeon()->void:
 			enemies.append(placeEnemy(pos))
 
 func eraseDungeon()->void:
-	print("DungeonCleared")
 	dungeonCleared = true
 	while true:
 		var x := randi_range(-genRange, genRange)
@@ -121,7 +120,7 @@ func eraseDungeon()->void:
 		var pos := Vector3i(x, 0, z)
 		if not get_cell_item(pos) == INVALID_CELL_ITEM:
 			set_cell_item(pos, INVALID_CELL_ITEM)
-			await get_tree().create_timer(0.01).timeout
+			await get_tree().create_timer(0.001).timeout
 
 func genWalls(begin:Vector3i, end:Vector3i)->void:
 	const minDist := 2
@@ -155,7 +154,9 @@ func genWalls(begin:Vector3i, end:Vector3i)->void:
 	genWalls(newBorder2, end)
 
 func _on_limit_body_entered(body: Node3D) -> void:
-	if body is Enemy: body.queue_free()
+	if body is Enemy:
+		if enemies.has(body): enemies.remove_at(enemies.find(body))
+		body.queue_free()
 	if body is PlayableCharacter:
 		var activePortal: Portal = body.portal
 		if is_instance_valid(activePortal):

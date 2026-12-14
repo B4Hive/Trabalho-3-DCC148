@@ -6,9 +6,10 @@ const JUMP_VELOCITY = 5
 
 @onready var animation:AnimationPlayer = $"3DGodotRobot/AnimationPlayer"
 
-const CAMERA_SPEED = 0.25
+const CAMERA_SPEED = 0.2
 @onready var camera:Camera3D = $Camera3D
 var map:Map
+var prevPos:Vector3i
 
 @onready var collisionBox:CollisionShape3D = $CollisionShape3D
 @onready var projectile:PackedScene = load("res://scenes/projectile.tscn")
@@ -40,7 +41,9 @@ func _process(_delta: float) -> void:
 	if exitDialog.visible: Input.mouse_mode = Input.MOUSE_MODE_VISIBLE
 	else: Input.mouse_mode = Input.MOUSE_MODE_CAPTURED
 	camera.look_at(collisionBox.global_position + Vector3.UP)
-	if not map == null: map.genLevel(global_position)
+	if not map == null and not Vector3i(global_position) == prevPos:
+		prevPos = Vector3i(global_position)
+		map.genLevel(prevPos)
 	hpBar.value = hp * 100 / MAX_HP
 	if hp <= 0:
 		death.emit()

@@ -10,7 +10,7 @@ var target:PlayableCharacter = null
 @onready var hitBox:CollisionShape3D = $HitBox/CollisionShape3D
 @onready var cooldown:Timer = $HitBox/CoolDownTimer
 
-signal death
+signal death(e:Enemy)
 
 func _process(_delta: float) -> void:
 	if target != null and global_position.distance_to(target.global_position) < 1.75 and cooldown.is_stopped():
@@ -31,13 +31,12 @@ func _physics_process(delta: float) -> void:
 	if animation.is_playing() and animation.assigned_animation == "Attack": return
 	if not target == null:
 		navigation.target_position = target.global_position
-		#TODO: FIX: if multiple enemies target the player at the same time the performance drops a lot
 	elif randf() < 0.001:
 		@warning_ignore("narrowing_conversion")
 		var rx := randi_range(global_position.x-8, global_position.x+8)
 		@warning_ignore("narrowing_conversion")
-		var ry := randi_range(global_position.y-8, global_position.y+8)
-		var randPos := Vector3i(rx, 1, ry)
+		var rz := randi_range(global_position.z-8, global_position.z+8)
+		var randPos := Vector3i(rx, 1, rz)
 		navigation.target_position = randPos
 	var direction := global_position.direction_to(navigation.get_next_path_position())
 

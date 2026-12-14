@@ -49,6 +49,7 @@ func closePortal()->void:
 	character.reparent(previousMap, true)
 	character.setMap(previousMap)
 	character.portalAmount += 1
+	for i in range(10): character.addScore()
 	previousMap.show()
 	previousMap.process_mode = previousMapProcessMode
 	previousMap.set_collision_layer_value(1, previousMapCollisionLayerOne)
