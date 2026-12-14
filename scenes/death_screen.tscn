@@ -1,0 +1,75 @@
+[gd_scene format=3 uid="uid://bnykub2tnw5lo"]
+
+[ext_resource type="Theme" uid="uid://b886mas58703s" path="res://assets/theme.tres" id="1_dwo6e"]
+[ext_resource type="Script" uid="uid://cib0yft8882jq" path="res://scripts/death_screen.gd" id="2_mqh5l"]
+
+[sub_resource type="Gradient" id="Gradient_ex68u"]
+colors = PackedColorArray(0.5019608, 0, 0, 1, 0, 0, 0, 1)
+metadata/_snap_enabled = true
+
+[sub_resource type="GradientTexture2D" id="GradientTexture2D_ak2if"]
+gradient = SubResource("Gradient_ex68u")
+width = 1280
+height = 1280
+fill_to = Vector2(1, 1)
+
+[node name="DeathScreen" type="Control" unique_id=1856086344]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+size_flags_horizontal = 19
+size_flags_vertical = 19
+theme = ExtResource("1_dwo6e")
+script = ExtResource("2_mqh5l")
+
+[node name="BackgroundHolder" type="Control" parent="." unique_id=684706564]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Sprite2D" type="Sprite2D" parent="BackgroundHolder" unique_id=1932856592]
+texture = SubResource("GradientTexture2D_ak2if")
+
+[node name="Interface" type="VBoxContainer" parent="." unique_id=2133477486]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="ExitButton" type="Button" parent="Interface" unique_id=1577613844]
+layout_mode = 2
+size_flags_horizontal = 8
+size_flags_vertical = 0
+text = " X "
+
+[node name="TitleLabel" type="Label" parent="Interface" unique_id=2131477012]
+layout_mode = 2
+theme_override_font_sizes/font_size = 128
+text = "Game-Over"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="ResultLabel" type="Label" parent="Interface" unique_id=600188571]
+layout_mode = 2
+size_flags_horizontal = 4
+text = "Enemies Killed:
+Portals Closed:"
+
+[node name="MenuButton" type="Button" parent="Interface" unique_id=1434509075]
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 0
+text = "Back"
+
+[connection signal="pressed" from="Interface/ExitButton" to="." method="_on_exit_button_pressed"]
+[connection signal="pressed" from="Interface/MenuButton" to="." method="_on_menu_button_pressed"]

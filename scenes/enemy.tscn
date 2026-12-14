@@ -1,0 +1,169 @@
+[gd_scene format=3 uid="uid://b6mg1s27mjcgg"]
+
+[ext_resource type="Script" uid="uid://ffe3xl7qemfp" path="res://scripts/enemy.gd" id="1_4gyqm"]
+[ext_resource type="Texture2D" uid="uid://bnk28wx3ydxho" path="res://icon.svg" id="1_7k104"]
+
+[sub_resource type="CapsuleMesh" id="CapsuleMesh_qxf0c"]
+height = 1.75
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_7xaro"]
+albedo_texture = ExtResource("1_7k104")
+
+[sub_resource type="Animation" id="Animation_iifgy"]
+resource_name = "Attack"
+length = 0.6
+step = 0.1
+tracks/0/type = "position_3d"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath(".")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = PackedFloat32Array(0, 1, 0, 0.875, 0, 0.6, 1, 0, 0.875, 0)
+tracks/1/type = "rotation_3d"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath(".")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = PackedFloat32Array(0, 1, 0, 0, 0, 1, 0.2, 1, -0.707107, 0, 0, 0.707107, 0.3, 1, -0.707107, 0, 0, 0.707107, 0.6, 1, 0, 0, 0, 1)
+tracks/2/type = "scale_3d"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath(".")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = PackedFloat32Array(0, 1, 1, 1, 1, 0.2, 1, 1, 0.571, 1, 0.3, 1, 1, 2, 1, 0.6, 1, 1, 1, 1)
+
+[sub_resource type="Animation" id="Animation_4gyqm"]
+resource_name = "Idle"
+length = 2.0
+loop_mode = 1
+step = 0.1
+tracks/0/type = "position_3d"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath(".")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = PackedFloat32Array(0.5, 1, 0, 0.875, 0, 1, 1, 0, 0.583, 0, 1.5, 1, 0, 0.875, 0)
+tracks/1/type = "rotation_3d"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath(".")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = PackedFloat32Array(0, 1, 0, 0, 0, 1, 2, 1, 0, 0, 0, 1)
+tracks/2/type = "scale_3d"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath(".")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = PackedFloat32Array(0.5, 1, 1, 1, 1, 1, 1, 1, 0.667, 1, 1.5, 1, 1, 1, 1)
+
+[sub_resource type="Animation" id="Animation_qi2p4"]
+resource_name = "Idle"
+length = 0.001
+tracks/0/type = "position_3d"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath(".")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = PackedFloat32Array(0, 1, 0, 0.875, 0)
+tracks/1/type = "rotation_3d"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath(".")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = PackedFloat32Array(0, 1, 0, 0, 0, 1)
+tracks/2/type = "scale_3d"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath(".")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = PackedFloat32Array(0, 1, 1, 1, 1)
+
+[sub_resource type="Animation" id="Animation_epg4t"]
+resource_name = "Run"
+length = 0.9
+loop_mode = 1
+step = 0.1
+tracks/0/type = "position_3d"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath(".")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = PackedFloat32Array(0, 1, 0, 0.875, 0, 0.4, 1, 0, 1.166, 0, 0.8, 1, 0, 0.875, 0)
+tracks/1/type = "rotation_3d"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath(".")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = PackedFloat32Array(0, 1, 0, 0, 0, 1, 0.2, 1, 0.258819, 0, 0, 0.965926, 0.4, 1, 0, 0, 0, 1, 0.6, 1, -0.258819, 0, 0, 0.965926, 0.8, 1, 0, 0, 0, 1)
+tracks/2/type = "scale_3d"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath(".")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = PackedFloat32Array(0, 1, 1, 1, 1, 0.4, 1, 1, 0.667, 1, 0.8, 1, 1, 1, 1)
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_iifgy"]
+_data = {
+&"Attack": SubResource("Animation_iifgy"),
+&"Idle": SubResource("Animation_4gyqm"),
+&"RESET": SubResource("Animation_qi2p4"),
+&"Run": SubResource("Animation_epg4t")
+}
+
+[sub_resource type="CapsuleShape3D" id="CapsuleShape3D_a85iw"]
+height = 1.75
+
+[sub_resource type="SphereShape3D" id="SphereShape3D_4gyqm"]
+radius = 16.0
+
+[sub_resource type="CapsuleShape3D" id="CapsuleShape3D_4gyqm"]
+height = 3.5
+
+[node name="Enemy" type="CharacterBody3D" unique_id=1101884118]
+script = ExtResource("1_4gyqm")
+
+[node name="Body" type="MeshInstance3D" parent="." unique_id=1821039103]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.875, 0)
+mesh = SubResource("CapsuleMesh_qxf0c")
+surface_material_override/0 = SubResource("StandardMaterial3D_7xaro")
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="Body" unique_id=915646046]
+libraries/ = SubResource("AnimationLibrary_iifgy")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=413980328]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.875, 0)
+shape = SubResource("CapsuleShape3D_a85iw")
+
+[node name="NavigationAgent3D" type="NavigationAgent3D" parent="." unique_id=332619444]
+
+[node name="DetectionRange" type="Area3D" parent="." unique_id=223881828]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="DetectionRange" unique_id=44690975]
+shape = SubResource("SphereShape3D_4gyqm")
+
+[node name="HitBox" type="Area3D" parent="." unique_id=516546431]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="HitBox" unique_id=1628827268]
+transform = Transform3D(1, 0, 0, 0, -4.371139e-08, 1, 0, -1, -4.371139e-08, 0, 0.875, 0)
+shape = SubResource("CapsuleShape3D_4gyqm")
+disabled = true
+
+[node name="CoolDownTimer" type="Timer" parent="HitBox" unique_id=183535372]
+wait_time = 2.0
+one_shot = true
+
+[connection signal="body_entered" from="DetectionRange" to="." method="_on_detection_range_body_entered"]
+[connection signal="body_exited" from="DetectionRange" to="." method="_on_detection_range_body_exited"]
+[connection signal="body_entered" from="HitBox" to="." method="_on_hit_box_body_entered"]

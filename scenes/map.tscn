@@ -1,0 +1,21 @@
+[gd_scene format=3 uid="uid://xt7g6i6eewqe"]
+
+[ext_resource type="Script" uid="uid://bdl0ipgctvcg" path="res://scripts/map.gd" id="1_4xfga"]
+[ext_resource type="MeshLibrary" uid="uid://bwuu2kmt7n7n" path="res://assets/mesh_library.tres" id="1_paxxb"]
+
+[sub_resource type="WorldBoundaryShape3D" id="WorldBoundaryShape3D_lrhn5"]
+
+[node name="GridMap" type="GridMap" unique_id=1399406283]
+mesh_library = ExtResource("1_paxxb")
+cell_size = Vector3(1, 1, 1)
+bake_navigation = true
+script = ExtResource("1_4xfga")
+metadata/_editor_floor_ = Vector3(0, 0, 0)
+
+[node name="Limit" type="Area3D" parent="." unique_id=709622175]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -10, 0)
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Limit" unique_id=167974238]
+shape = SubResource("WorldBoundaryShape3D_lrhn5")
+
+[connection signal="body_entered" from="Limit" to="." method="_on_limit_body_entered"]

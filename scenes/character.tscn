@@ -1,0 +1,172 @@
+[gd_scene format=3 uid="uid://byqnreo7dnnpr"]
+
+[ext_resource type="PackedScene" uid="uid://c45j0etvmryq" path="res://assets/3DGodotRobot.glb" id="1_agfs1"]
+[ext_resource type="Script" uid="uid://bk18lukhb16ly" path="res://scripts/character.gd" id="1_rkhd4"]
+[ext_resource type="Texture2D" uid="uid://bnk28wx3ydxho" path="res://icon.svg" id="3_lrhn5"]
+[ext_resource type="Theme" uid="uid://b886mas58703s" path="res://assets/theme.tres" id="3_my7n2"]
+
+[sub_resource type="CapsuleShape3D" id="CapsuleShape3D_lrhn5"]
+radius = 0.35
+height = 1.75
+
+[sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_0lw5n"]
+sky_top_color = Color(0, 0, 0, 1)
+sky_horizon_color = Color(0, 0, 0.5019608, 1)
+ground_bottom_color = Color(0, 0, 0, 1)
+ground_horizon_color = Color(0, 0, 0.5019608, 1)
+
+[sub_resource type="Sky" id="Sky_my7n2"]
+sky_material = SubResource("ProceduralSkyMaterial_0lw5n")
+
+[sub_resource type="Environment" id="Environment_rkhd4"]
+background_mode = 2
+sky = SubResource("Sky_my7n2")
+ambient_light_color = Color(0.2509804, 0.2509804, 0.2509804, 1)
+ambient_light_sky_contribution = 0.0
+
+[sub_resource type="InputEventAction" id="InputEventAction_0lw5n"]
+action = &"ui_cancel"
+
+[sub_resource type="Shortcut" id="Shortcut_dp8ca"]
+events = [SubResource("InputEventAction_0lw5n")]
+
+[sub_resource type="InputEventAction" id="InputEventAction_dp8ca"]
+action = &"attack"
+
+[sub_resource type="Shortcut" id="Shortcut_my7n2"]
+events = [SubResource("InputEventAction_dp8ca")]
+
+[sub_resource type="InputEventAction" id="InputEventAction_2cgup"]
+action = &"jump"
+
+[sub_resource type="Shortcut" id="Shortcut_0lw5n"]
+events = [SubResource("InputEventAction_2cgup")]
+
+[node name="Character" type="CharacterBody3D" unique_id=642154870]
+script = ExtResource("1_rkhd4")
+
+[node name="3DGodotRobot" parent="." unique_id=1345700491 instance=ExtResource("1_agfs1")]
+transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, 0, 0, 0)
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=1507162921]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.875, 0)
+shape = SubResource("CapsuleShape3D_lrhn5")
+debug_color = Color(0, 0.6, 0.69803923, 1)
+
+[node name="Camera3D" type="Camera3D" parent="." unique_id=720762465]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1, 3)
+environment = SubResource("Environment_rkhd4")
+
+[node name="OmniLight3D" type="OmniLight3D" parent="." unique_id=1929621876]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2, 0)
+omni_range = 32.0
+
+[node name="HUD" type="CanvasLayer" parent="." unique_id=706771432]
+
+[node name="Content" type="Control" parent="HUD" unique_id=1396403847]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme = ExtResource("3_my7n2")
+
+[node name="HorizontalSeparator" type="HBoxContainer" parent="HUD/Content" unique_id=1867575895]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="LeftSection" type="VBoxContainer" parent="HUD/Content/HorizontalSeparator" unique_id=267191052]
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="TopLeft" type="Control" parent="HUD/Content/HorizontalSeparator/LeftSection" unique_id=1347679525]
+layout_mode = 2
+size_flags_vertical = 3
+
+[node name="ScoreLabel" type="Label" parent="HUD/Content/HorizontalSeparator/LeftSection/TopLeft" unique_id=1218465383]
+layout_mode = 0
+offset_right = 40.0
+offset_bottom = 45.0
+text = "Score: 0"
+
+[node name="VirtualJoystick" type="VirtualJoystick" parent="HUD/Content/HorizontalSeparator/LeftSection" unique_id=1606587230]
+visible = false
+layout_mode = 2
+size_flags_vertical = 3
+action_left = &"left"
+action_right = &"right"
+action_up = &"up"
+action_down = &"down"
+
+[node name="CenterSection" type="VBoxContainer" parent="HUD/Content/HorizontalSeparator" unique_id=2029012982]
+layout_mode = 2
+size_flags_horizontal = 3
+alignment = 1
+
+[node name="Crosshair" type="Label" parent="HUD/Content/HorizontalSeparator/CenterSection" unique_id=179001191]
+layout_mode = 2
+size_flags_vertical = 3
+text = "+"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="HPBar" type="ProgressBar" parent="HUD/Content/HorizontalSeparator/CenterSection" unique_id=1910949991]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 4
+step = 1.0
+rounded = true
+
+[node name="RightSection" type="VBoxContainer" parent="HUD/Content/HorizontalSeparator" unique_id=355079993]
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="TopRight" type="Control" parent="HUD/Content/HorizontalSeparator/RightSection" unique_id=1307221529]
+layout_mode = 2
+size_flags_vertical = 3
+
+[node name="ExitButton" type="Button" parent="HUD/Content/HorizontalSeparator/RightSection/TopRight" unique_id=121941144]
+layout_mode = 1
+anchors_preset = 1
+anchor_left = 1.0
+anchor_right = 1.0
+offset_left = -81.0
+offset_bottom = 96.0
+grow_horizontal = 0
+shortcut = SubResource("Shortcut_dp8ca")
+text = " X "
+
+[node name="Buttons" type="VBoxContainer" parent="HUD/Content/HorizontalSeparator/RightSection" unique_id=1066771300]
+visible = false
+layout_mode = 2
+size_flags_horizontal = 8
+size_flags_vertical = 8
+reverse_sort = true
+
+[node name="AttackButton" type="Button" parent="HUD/Content/HorizontalSeparator/RightSection/Buttons" unique_id=1166850245]
+layout_mode = 2
+shortcut = SubResource("Shortcut_my7n2")
+text = "ATTACK"
+icon = ExtResource("3_lrhn5")
+icon_alignment = 1
+vertical_icon_alignment = 2
+
+[node name="JumpButton" type="Button" parent="HUD/Content/HorizontalSeparator/RightSection/Buttons" unique_id=1205223323]
+layout_mode = 2
+shortcut = SubResource("Shortcut_0lw5n")
+text = "JUMP"
+icon = ExtResource("3_lrhn5")
+icon_alignment = 1
+vertical_icon_alignment = 2
+
+[node name="ConfirmationDialog" type="ConfirmationDialog" parent="HUD" unique_id=2085132489]
+initial_position = 1
+dialog_text = "Exit?"
+
+[connection signal="death" from="." to="." method="_on_death"]
+[connection signal="confirmed" from="HUD/ConfirmationDialog" to="." method="_on_confirmation_dialog_confirmed"]
