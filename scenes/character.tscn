@@ -165,8 +165,10 @@ icon_alignment = 1
 vertical_icon_alignment = 2
 
 [node name="ConfirmationDialog" type="ConfirmationDialog" parent="HUD" unique_id=2085132489]
+process_mode = 2
 initial_position = 1
 dialog_text = "Exit?"
 
 [connection signal="death" from="." to="." method="_on_death"]
+[connection signal="canceled" from="HUD/ConfirmationDialog" to="." method="_on_confirmation_dialog_canceled"]
 [connection signal="confirmed" from="HUD/ConfirmationDialog" to="." method="_on_confirmation_dialog_confirmed"]

@@ -37,6 +37,7 @@ func _ready() -> void:
 func _process(_delta: float) -> void:
 	if not endless and score >= 50: death.emit()
 	if Input.is_action_just_pressed("ui_cancel"):
+		get_tree().paused = true
 		exitDialog.show()
 	if exitDialog.visible: Input.mouse_mode = Input.MOUSE_MODE_VISIBLE
 	else: Input.mouse_mode = Input.MOUSE_MODE_CAPTURED
@@ -106,7 +107,12 @@ func addScore()->void:
 	scoreLabel.text = "Score: " + str(score)
 
 func _on_confirmation_dialog_confirmed() -> void:
+	get_tree().paused = false
 	death.emit()
+
+func _on_confirmation_dialog_canceled() -> void:
+	get_tree().paused = false
+	exitDialog.hide()
 
 func _on_death() -> void:
 	var scene:DeathScreen = deathScreen.instantiate()
